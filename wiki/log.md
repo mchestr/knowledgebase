@@ -90,3 +90,10 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Updated sources: home-cluster-app-inventory.
 - Updated: app-inventory, authelia, gatus, overview.
 - Changes: image bumps only (still 96 Kustomizations, no policy or dependsOn change).
+
+## [2026-11-29] ingest | home-cluster at f836cbc
+
+- Source: home-cluster commit f836cbc. Unattended re-ingest of 1 changed source. New raw file: `raw/2026-11-29-home-cluster-app-inventory-f836cbc.md`.
+- Updated sources: home-cluster-app-inventory.
+- Updated: app-inventory, authelia, gatus, overview.
+- Changes: image bumps only, including `postgres-init` 18 to 19 in every cnpg app (still 96 Kustomizations, no policy or dependsOn change).
