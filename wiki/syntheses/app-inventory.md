@@ -3,7 +3,7 @@ title: App inventory
 type: synthesis
 question: Which apps run in the home-cluster, and how is each one exposed and backed up?
 created: 2026-10-18
-updated: 2026-11-22
+updated: 2026-11-29
 tags: [home-cluster, inventory]
 ---
 
@@ -11,7 +11,7 @@ tags: [home-cluster, inventory]
 
 ## Answer
 
-The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `4c41c3b` ([[home-cluster-app-inventory]]). The table is generated from the manifests. Check the source page for the method limits. Since `e36a8c8` the inventory dropped `jellyfin`, `jellyplex-watched` and `windmill`, and added `silo`. Between `924c31d` and `4c41c3b` no app was added or removed; `authelia`, `gatus` and `kromgo` gained NetworkPolicies.
+The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `f836cbc` ([[home-cluster-app-inventory]]). The table is generated from the manifests. Check the source page for the method limits. Since `e36a8c8` the inventory dropped `jellyfin`, `jellyplex-watched` and `windmill`, and added `silo`. Between `924c31d` and `f836cbc` no app was added or removed; `authelia`, `gatus` and `kromgo` gained NetworkPolicies. Between `4c41c3b` and `f836cbc` only image versions changed.
 
 - Gateway: **external** is `envoy-external` (internet through the [[cloudflare-tunnel]]). internal is `envoy-internal` (LAN, behind [[authelia]]). See [[internal-vs-external-gateway]].
 - Components: `volsync` ([[volsync]] backup), `cnpg` ([[cloudnative-pg]] database), `dragonfly` (Redis-compatible store).
@@ -34,10 +34,10 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `4c4
 | database | dragonfly | operator:v1.8.0 |  |  |  |
 | default | atuin | atuin:18.25.1 | internal | cnpg |  |
 | default | [[authelia\|authelia]] | authelia:4.39.28 | **external** | cnpg, dragonfly | gateway + apiserver |
-| default | esphome | esphome:2026.11.0 | internal | volsync |  |
+| default | esphome | esphome:2026.11.1 | internal | volsync |  |
 | default | frigate | frigate:0.18.3 | internal | volsync |  |
 | default | govee2mqtt | govee2mqtt:latest | internal | volsync |  |
-| default | home-assistant | home-assistant:2026.11.2 | **external** | volsync | gateway |
+| default | home-assistant | home-assistant:2026.11.3 | **external** | volsync | gateway |
 | default | homepage | homepage:v2.8.0 | internal |  |  |
 | default | immich | immich-server:v3.4.2 | **external** | cnpg, dragonfly | gateway + apiserver |
 | default | [[lldap\|lldap]] | lldap:v0.6.3-alpine-rootless | internal | cnpg |  |
@@ -74,19 +74,19 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `4c4
 | media | jellyseerr | seerr:v3.5.2 | **external** | cnpg, volsync | gateway + apiserver |
 | media | kometa | kometa:v2.5.5 |  | volsync |  |
 | media | plex | plex:1.43.5.11079 | **external** | volsync |  |
-| media | prowlarr | prowlarr:3.0.2.5780 | internal | cnpg |  |
-| media | qbittorrent | qbittorrent:5.3.0 | internal | volsync |  |
-| media | radarr | radarr:7.0.3.10918 | internal | cnpg |  |
+| media | prowlarr | prowlarr:3.1.0.5799 | internal | cnpg |  |
+| media | qbittorrent | qbittorrent:5.3.1 | internal | volsync |  |
+| media | radarr | radarr:7.1.0.10948 | internal | cnpg |  |
 | media | recyclarr | recyclarr:8.8.1 |  | volsync |  |
 | media | sabnzbd | sabnzbd:5.1.3 | internal | volsync |  |
-| media | silo | silo-server:build-2903 | internal | cnpg, dragonfly |  |
-| media | sonarr | sonarr:5.0.0.2997 | internal | cnpg |  |
+| media | silo | silo-server:build-3105 | internal | cnpg, dragonfly |  |
+| media | sonarr | sonarr:5.0.0.3041 | internal | cnpg |  |
 | media | subs | plex-manager:0.12.0 | **external** | cnpg, dragonfly | gateway + apiserver |
 | media | tautulli | tautulli:2.19.1 | internal | volsync |  |
 | media | tqm | tqm:1.20.0 |  |  |  |
 | media | unpackerr | unpackerr:v1.0.1 |  |  |  |
-| media | whisper | openai-whisper-asr-webservice:v1.10.0 |  |  |  |
-| networking | cloudflared | cloudflared:2026.11.1 |  |  |  |
+| media | whisper | openai-whisper-asr-webservice:v2.0.0 |  |  |  |
+| networking | cloudflared | cloudflared:2026.11.2 |  |  |  |
 | networking | [[envoy-gateway\|envoy]] | gateway-helm | **external**, internal |  |  |
 | networking | external-dns-cloudflare | external-dns |  |  |  |
 | networking | external-dns-unifi | external-dns; external-dns-unifi-webhook:v0.9.0 |  |  |  |
@@ -100,7 +100,7 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `4c4
 | observability | [[kube-prometheus-stack\|kube-prometheus-stack]] | kube-prometheus-stack | internal |  | apiserver |
 | observability | silence-operator | silence-operator |  |  |  |
 | observability | silence-operator-crds | silence-operator-crds |  |  |  |
-| observability | unpoller | unpoller:v5.10.0 |  |  |  |
+| observability | unpoller | unpoller:v5.10.2 |  |  |  |
 | observability | victoria-logs | victoria-logs-single | internal |  |  |
 | observability | victoria-metrics-operator | victoria-metrics-operator |  |  |  |
 | openebs-system | openebs | openebs |  |  |  |
@@ -120,7 +120,7 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `4c4
 
 - 12 Kustomizations route to `envoy-external` (13 at `e36a8c8`, before `windmill` left). Their policy coverage is in [[security-posture]].
 - Images pinned with `@sha256` digests in the raw file are shown here without the digest.
-- `busybox` and `postgres-init` init images are left out of the "Chart / image" column.
+- `busybox` and `postgres-init` init images are left out of the "Chart / image" column. At `f836cbc` every `cnpg` app uses `postgres-init:19` (it was `:18` at `4c41c3b`).
 - `silo` is new. It runs on the internal gateway with the `cnpg` and `dragonfly` components and uses the Intel GPU plugin. It has no NetworkPolicy in the app path.
 - The `onepassword` Connect images moved from `docker.io/1password` to `ghcr.io/1password`.
 
