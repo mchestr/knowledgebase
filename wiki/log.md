@@ -97,3 +97,7 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Updated sources: home-cluster-app-inventory.
 - Updated: app-inventory, authelia, gatus, overview.
 - Changes: image bumps only, including `postgres-init` 18 to 19 in every cnpg app (still 96 Kustomizations, no policy or dependsOn change).
+
+## [2026-11-30] lint | Weekly lint
+- Created: external-dns (mentioned on 5 pages with no page).
+- Updated: index, split-horizon-dns, udm-pro-max (links to external-dns).

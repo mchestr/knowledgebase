@@ -48,6 +48,7 @@ Keep entries in alphabetical order inside each section.
 - [[cloudflare-tunnel]] — The only internet entry; sends *.chestr.dev to envoy-external.
 - [[cloudnative-pg]] — Postgres operator; postgres17 and immich Clusters; R2 backups and recovery procedure.
 - [[envoy-gateway]] — Gateway API with envoy-internal (10.0.20.100) and envoy-external (10.0.20.200).
+- [[external-dns]] — Writes HTTPRoute hostnames to Cloudflare and the UDM.
 - [[external-secrets]] — Copies 1Password items into Kubernetes Secrets through 1Password Connect.
 - [[flux]] — GitOps controller; entry point, central Helm rollback, reconcile commands.
 - [[gatus]] — Status page at status.chestr.dev built from every HTTPRoute.
