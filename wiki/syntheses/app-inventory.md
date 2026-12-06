@@ -11,7 +11,7 @@ tags: [home-cluster, inventory]
 
 ## Answer
 
-The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `f836cbc` ([[home-cluster-app-inventory]]). The table is generated from the manifests. Check the source page for the method limits. Since `e36a8c8` the inventory dropped `jellyfin`, `jellyplex-watched` and `windmill`, and added `silo`. Between `924c31d` and `f836cbc` no app was added or removed; `authelia`, `gatus` and `kromgo` gained NetworkPolicies. Between `4c41c3b` and `f836cbc` only image versions changed.
+The [[home-cluster]] runs 98 Flux Kustomizations in 18 namespaces at commit `21c1bc5` ([[home-cluster-app-inventory]]). The table is generated from the manifests. Check the source page for the method limits. Since `e36a8c8` the inventory dropped `jellyfin`, `jellyplex-watched` and `windmill`, and added `silo`. Between `924c31d` and `f836cbc` no app was added or removed; `authelia`, `gatus` and `kromgo` gained NetworkPolicies. Between `4c41c3b` and `f836cbc` only image versions changed. At `21c1bc5` the `ai` namespace changed: `claude-code`, `litellm`, `litellm-operator` and `text-embeddings` left; `codex`, `hermes`, `signal-cli` and `signal-cli-access` arrived; and a new `kritika-system` namespace has `kritika` and `kritika-database`.
 
 - Gateway: **external** is `envoy-external` (internet through the [[cloudflare-tunnel]]). internal is `envoy-internal` (LAN, behind [[authelia]]). See [[internal-vs-external-gateway]].
 - Components: `volsync` ([[volsync]] backup), `cnpg` ([[cloudnative-pg]] database), `dragonfly` (Redis-compatible store).
@@ -21,26 +21,26 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `f83
 | --- | --- | --- | --- | --- | --- |
 | actions-runner-system | actions-runner-controller | gha-runner-scale-set-controller |  |  |  |
 | actions-runner-system | actions-runner-controller-runners | gha-runner-scale-set |  |  |  |
-| ai | [[claude-code-remote-control\|claude-code]] | node:26-bookworm |  |  | other |
-| ai | [[litellm\|litellm]] |  | internal | dragonfly |  |
-| ai | litellm-operator | litellm-operator |  |  |  |
+| ai | [[codex-remote-control\|codex]] | node:26-bookworm |  | volsync | other |
+| ai | [[hermes\|hermes]] | hermes-agent:v0.23.6 | internal | volsync | other |
 | ai | [[memini\|memini]] | memini | internal | volsync |  |
-| ai | text-embeddings | text-embeddings-inference:cpu-1.8 |  |  |  |
+| ai | signal-cli | signal-cli:0.14.10-native | | volsync | other |
+| ai | signal-cli-access |  |  |  |  |
 | cert-manager | cert-manager | cert-manager |  |  |  |
 | cert-manager | cert-manager-issuers |  |  |  |  |
 | database | [[cloudnative-pg\|cloudnative-pg]] | cloudnative-pg |  |  |  |
 | database | cloudnative-pg-cluster |  |  |  |  |
 | database | cloudnative-pg-roles |  |  |  |  |
 | database | dragonfly | operator:v1.8.0 |  |  |  |
-| default | atuin | atuin:18.25.1 | internal | cnpg |  |
+| default | atuin | atuin:18.26.0 | internal | cnpg |  |
 | default | [[authelia\|authelia]] | authelia:4.39.28 | **external** | cnpg, dragonfly | gateway + apiserver |
-| default | esphome | esphome:2026.11.1 | internal | volsync |  |
+| default | esphome | esphome:2026.11.2 | internal | volsync |  |
 | default | frigate | frigate:0.18.3 | internal | volsync |  |
 | default | govee2mqtt | govee2mqtt:latest | internal | volsync |  |
-| default | home-assistant | home-assistant:2026.11.3 | **external** | volsync | gateway |
-| default | homepage | homepage:v2.8.0 | internal |  |  |
+| default | home-assistant | home-assistant:2026.12.0 | **external** | volsync | gateway |
+| default | homepage | homepage:v2.9.1 | internal |  |  |
 | default | immich | immich-server:v3.4.2 | **external** | cnpg, dragonfly | gateway + apiserver |
-| default | [[lldap\|lldap]] | lldap:v0.6.3-alpine-rootless | internal | cnpg |  |
+| default | [[lldap\|lldap]] | lldap:v0.6.4-alpine-rootless | internal | cnpg |  |
 | default | matter-server | python-matter-server:8.1.0 | internal | volsync |  |
 | default | mosquitto | eclipse-mosquitto:2.0.23 |  | volsync |  |
 | default | paperless | paperless-ngx:3.5.1 | internal | cnpg, dragonfly, volsync | gateway |
@@ -48,8 +48,8 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `f83
 | default | smtp-relay | maddy:0.9.8 |  |  | other |
 | default | teslamate | teslamate:4.5.0 | internal | cnpg |  |
 | default | thelounge | thelounge:4.5.2 | internal | volsync |  |
-| default | zigbee2mqtt | zigbee2mqtt:2.14.3 | internal | volsync |  |
-| default | zwave-js-ui | zwave-js-ui:11.27.0 | internal | volsync |  |
+| default | zigbee2mqtt | zigbee2mqtt:2.14.4 | internal | volsync |  |
+| default | zwave-js-ui | zwave-js-ui:11.27.1 | internal | volsync |  |
 | external-secrets | external-secrets | external-secrets |  |  |  |
 | external-secrets | onepassword | connect-api:1.8.4 |  |  |  |
 | external-secrets | onepassword-store |  |  |  |  |
@@ -68,39 +68,41 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `f83
 | kube-system | node-feature-discovery-rules |  |  |  |  |
 | kube-system | reloader | reloader |  |  |  |
 | kube-system | spegel | spegel |  |  |  |
-| media | autobrr | autobrr:v1.91.1 | internal | cnpg |  |
+| kritika-system | [[kritika\|kritika]] | kritika | **external**, internal |  | gateway + apiserver |
+| kritika-system | kritika-database |  |  |  | other |
+| media | autobrr | autobrr:v1.92.0 | internal | cnpg |  |
 | media | bazarr | bazarr:1.6.2 | internal | cnpg, volsync |  |
 | media | cross-seed | cross-seed:6.13.9 |  | volsync |  |
 | media | jellyseerr | seerr:v3.5.2 | **external** | cnpg, volsync | gateway + apiserver |
 | media | kometa | kometa:v2.5.5 |  | volsync |  |
-| media | plex | plex:1.43.5.11079 | **external** | volsync |  |
+| media | plex | plex:1.43.6.11212 | **external** | volsync |  |
 | media | prowlarr | prowlarr:3.1.0.5799 | internal | cnpg |  |
 | media | qbittorrent | qbittorrent:5.3.1 | internal | volsync |  |
 | media | radarr | radarr:7.1.0.10948 | internal | cnpg |  |
-| media | recyclarr | recyclarr:8.8.1 |  | volsync |  |
+| media | recyclarr | recyclarr:9.0.0 |  | volsync |  |
 | media | sabnzbd | sabnzbd:5.1.3 | internal | volsync |  |
-| media | silo | silo-server:build-3105 | internal | cnpg, dragonfly |  |
+| media | silo | silo-server:build-3330 | internal | cnpg, dragonfly | other |
 | media | sonarr | sonarr:5.0.0.3041 | internal | cnpg |  |
-| media | subs | plex-manager:0.12.0 | **external** | cnpg, dragonfly | gateway + apiserver |
+| media | subs | plex-manager:0.13.1 | **external** | cnpg, dragonfly | gateway + apiserver |
 | media | tautulli | tautulli:2.19.1 | internal | volsync |  |
 | media | tqm | tqm:1.20.0 |  |  |  |
-| media | unpackerr | unpackerr:v1.0.1 |  |  |  |
-| media | whisper | openai-whisper-asr-webservice:v2.0.0 |  |  |  |
-| networking | cloudflared | cloudflared:2026.11.2 |  |  |  |
+| media | unpackerr | unpackerr:v1.1.0 |  |  |  |
+| media | whisper | openai-whisper-asr-webservice:v2.0.1 |  |  |  |
+| networking | cloudflared | cloudflared:2026.12.0 |  |  |  |
 | networking | [[envoy-gateway\|envoy]] | gateway-helm | **external**, internal |  |  |
 | networking | external-dns-cloudflare | external-dns |  |  |  |
 | networking | external-dns-unifi | external-dns; external-dns-unifi-webhook:v0.9.0 |  |  |  |
 | networking | multus | cni-plugins:1.10.0 |  |  |  |
 | networking | multus-config |  |  |  |  |
-| observability | fluent-bit | fluent-bit |  |  |  |
-| observability | [[gatus\|gatus]] | gatus-sidecar:0.6.1 | **external** |  | gateway + apiserver |
+| observability | fluent-bit | fluent-bit-collector |  |  |  |
+| observability | [[gatus\|gatus]] | gatus-sidecar:0.6.2 | **external** |  | gateway + apiserver |
 | observability | grafana | grafana-operator |  |  |  |
 | observability | grafana-instance |  | internal | cnpg |  |
 | observability | kromgo | kromgo:v0.10.0 | **external** |  | gateway + apiserver |
 | observability | [[kube-prometheus-stack\|kube-prometheus-stack]] | kube-prometheus-stack | internal |  | apiserver |
 | observability | silence-operator | silence-operator |  |  |  |
 | observability | silence-operator-crds | silence-operator-crds |  |  |  |
-| observability | unpoller | unpoller:v5.10.2 |  |  |  |
+| observability | unpoller | unpoller:v5.12.0 |  |  |  |
 | observability | victoria-logs | victoria-logs-single | internal |  |  |
 | observability | victoria-metrics-operator | victoria-metrics-operator |  |  |  |
 | openebs-system | openebs | openebs |  |  |  |
@@ -118,10 +120,11 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 17 namespaces at commit `f83
 
 ## Analysis
 
-- 12 Kustomizations route to `envoy-external` (13 at `e36a8c8`, before `windmill` left). Their policy coverage is in [[security-posture]].
+- 13 Kustomizations route to `envoy-external` (12 at `f836cbc`; `kritika` is new; 13 at `e36a8c8`, before `windmill` left). Their policy coverage is in [[security-posture]].
 - Images pinned with `@sha256` digests in the raw file are shown here without the digest.
-- `busybox` and `postgres-init` init images are left out of the "Chart / image" column. At `f836cbc` every `cnpg` app uses `postgres-init:19` (it was `:18` at `4c41c3b`).
-- `silo` is new. It runs on the internal gateway with the `cnpg` and `dragonfly` components and uses the Intel GPU plugin. It has no NetworkPolicy in the app path.
+- `busybox` and `postgres-init` init images are left out of the "Chart / image" column. At `21c1bc5` every `cnpg` app uses `postgres-init:19` (it was `:18` at `4c41c3b`).
+- `kritika` runs on both gateways and has both external-app policies. `codex`, `hermes`, `signal-cli` and `kritika-database` have "other policy".
+- `silo` is new. It runs on the internal gateway with the `cnpg` and `dragonfly` components and uses the Intel GPU plugin. At `21c1bc5` it has "other policy".
 - The `onepassword` Connect images moved from `docker.io/1password` to `ghcr.io/1password`.
 
 ## Sources

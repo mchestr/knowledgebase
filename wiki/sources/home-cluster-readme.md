@@ -1,15 +1,16 @@
 ---
 title: home-cluster README
 type: source
-source: raw/2026-11-08-home-cluster-readme-924c31d.md
+source: raw/2026-12-06-home-cluster-readme-21c1bc5.md
 previous_sources:
+  - raw/2026-11-08-home-cluster-readme-924c31d.md
   - raw/2026-10-18-home-cluster-readme-e36a8c8.md
   - raw/2026-10-18-home-cluster-readme.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/README.md
-commit: 924c31d
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/README.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, kubernetes]
 ---
 
@@ -23,9 +24,9 @@ The front page of the [[home-cluster]] repository. It lists the core components,
 
 - Core components: [[authelia]] (with lldap as the user directory), [[volsync]], [[cilium]], [[cloudnative-pg]], Dragonfly, [[envoy-gateway]], [[external-secrets]], [[tuppr]], cert-manager, external-dns, [[rook-ceph]], [[talos-linux]].
 - Observability: Fluent Bit, Grafana, Alertmanager, Pushover, Gatus, [[victorialogs]], Prometheus. See [[kube-prometheus-stack]].
-- AI services use hosted models, not local GPUs: an in-cluster Claude Code Remote Control server, LiteLLM (routes to OpenRouter), memini, and text-embeddings-inference.
-- CI: each pull request and [[renovate]] branch is built with flate. A risk assessment of the rendered diff gates Renovate automerge. New images are pre-pulled onto the nodes.
-- Cloud dependencies: 1Password, AWS SES (email), Cloudflare (tunnels, certificates, domains), Cloudflare R2 (backups), OpenRouter, Pushover. Total cost is about $150 each year.
+- AI Operations: an in-cluster [[codex-remote-control]] server (ChatGPT sign-in, phone pairing), repository skills in `.agents/skills/`, the knowledge base, hosted Codex pull request review, memini on the OpenAI API, and [[kritika]]. Before `21c1bc5` this was Claude Code, LiteLLM (OpenRouter), memini and text-embeddings.
+- CI: GitHub Actions runs Flate on cluster changes and Renovate pull requests, posts the rendered changes and pre-pulls new images. Codex reviews pull requests with the rules in `AGENTS.md`. Before `21c1bc5` an AI risk assessment gated Renovate automerge ([[renovate-risk-review]]).
+- Cloud dependencies: 1Password, AWS SES (email), Cloudflare (tunnels, certificates, domains), Cloudflare R2 (backups), the OpenAI API (memini), Pushover. OpenRouter was listed until `924c31d`. Total cost is about $150 each year.
 - Repository directories: `bootstrap/`, `docs/`, `kubernetes/{flux,components,apps}`, `talos/`, `terraform/` (Cloudflare).
 - The repository started from `onedr0p/cluster-template`.
 
@@ -48,6 +49,8 @@ Hardware table:
 | MS-01 i9-13900H (1TB OS, 2TB data, 96GB RAM) | 3 | Control plane ([[ms-01]]) |
 
 Version `924c31d` changed only the CI line, from flux-local to flate. Version `e36a8c8` changed only the NAS row. Version `2ce9069` listed a Synology DS920+ with 2x8TB & 2x16TB disks, 20GB RAM and DSM.
+
+Version `21c1bc5` renamed the AI section to "AI Operations". It lists Codex Remote Control, repository skills in `.agents/skills/`, the knowledge base, hosted Codex review, memini on the OpenAI API and Kritika. It no longer lists Claude Code, LiteLLM, text-embeddings or OpenRouter ([[codex-remote-control]], [[home-cluster-ai-operations]]).
 
 ## Connections
 

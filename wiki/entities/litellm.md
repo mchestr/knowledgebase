@@ -4,11 +4,14 @@ type: entity
 kind: software
 aliases: [litellm-operator, LiteLLMModel]
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, ai]
 ---
 
 # LiteLLM
+
+> [!note] Removed
+> `litellm` and `litellm-operator` are not in the inventory at `21c1bc5`, and the README no longer lists LiteLLM or OpenRouter ([[home-cluster-app-inventory]], [[home-cluster-readme]]). [[memini]] now calls the OpenAI API. The facts below describe the cluster up to `f836cbc`.
 
 ## Summary
 

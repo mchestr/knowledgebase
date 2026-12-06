@@ -4,11 +4,14 @@ type: entity
 kind: software
 aliases: [claude-code, in-cluster Claude Code]
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, ai, claude-code, security]
 ---
 
 # Claude Code Remote Control (in-cluster)
+
+> [!note] Replaced
+> Commit `21c1bc5` removed the `claude-code` Kustomization and its README ([[home-cluster-claude-code-readme]], [[home-cluster-app-inventory]]). [[codex-remote-control]] took its role. The facts below describe the cluster up to `f836cbc`.
 
 ## Summary
 

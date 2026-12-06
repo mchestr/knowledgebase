@@ -8,11 +8,15 @@ author: Mike Chester
 url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/.github/renovate-risk/pull-request.md
 commit: 924c31d
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, renovate, ai, ci]
+removed_upstream: 21c1bc5
 ---
 
 # home-cluster renovate-risk prompt for hand-written PRs
+
+> [!note] Removed upstream
+> Commit `21c1bc5` no longer has `.github/renovate-risk/pull-request.md`. The content stays in git history and in the raw file. The sources do not say where this prompt went. `AGENTS.md` now has "Code Review Rules" with a pull request scope step for hand-written pull requests ([[home-cluster-agents-md]]).
 
 ## Summary
 

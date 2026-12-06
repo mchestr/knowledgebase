@@ -1,12 +1,14 @@
 ---
 title: home-cluster docs — Workstation Setup
 type: source
-source: raw/2026-10-18-home-cluster-workstation-setup.md
+source: raw/2026-12-06-home-cluster-workstation-setup-21c1bc5.md
+previous_sources:
+  - raw/2026-10-18-home-cluster-workstation-setup.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/2ce9069c102d7eda4c430078c05a2c400befe730/docs/src/notes/workstation-setup.md
-commit: 2ce9069
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/workstation-setup.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, tooling]
 ---
 
@@ -29,6 +31,8 @@ The tools and configuration needed to manage the [[home-cluster]] from a Mac. Ho
 ## Data and quotes
 
 Suggested aliases: `k=kubectl`, `kc=kubecolor`, `f=flux`, `watch=viddy`, `logs=stern`.
+
+Version `21c1bc5` changed the intro text and added a "Related runbooks" footer. Tool lists are unchanged.
 
 ## Connections
 
