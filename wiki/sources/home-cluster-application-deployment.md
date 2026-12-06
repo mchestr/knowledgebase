@@ -1,16 +1,17 @@
 ---
 title: home-cluster docs — Application Deployment
 type: source
-source: raw/2026-11-08-home-cluster-application-deployment-924c31d.md
+source: raw/2026-12-06-home-cluster-application-deployment-21c1bc5.md
 previous_sources:
+  - raw/2026-11-08-home-cluster-application-deployment-924c31d.md
   - raw/2026-10-18-home-cluster-application-deployment-fa79b82.md
   - raw/2026-10-18-home-cluster-application-deployment-eff692f.md
   - raw/2026-10-18-home-cluster-application-deployment.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/docs/src/notes/application-deployment.md
-commit: 924c31d
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/application-deployment.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, flux, runbook]
 ---
 
@@ -40,6 +41,8 @@ How to add an app to the [[home-cluster]] with [[flux]]: the repository layout, 
 > "Renovate automerges minor, patch and digest updates once the risk assessment passes and, where the registry gives a release date, once they are 2 days old"
 
 Version `924c31d` changed only the CI tool name, from flux-local to flate. Version `eff692f` added the 2-day condition to this sentence. Version `fa79b82` changed the policy example from `home-assistant` to `radicale` and added the CiliumNetworkPolicy.
+
+Version `21c1bc5` added an intro and a Git-to-workloads diagram, and changed the pull request step: check the Flate Test result, the Helm diff and any Codex findings. The Renovate paragraph is shorter and says eligible updates automerge after CI passes and the minimum release age.
 
 ## Connections
 

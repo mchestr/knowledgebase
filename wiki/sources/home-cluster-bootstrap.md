@@ -1,12 +1,14 @@
 ---
 title: home-cluster docs — Cluster Bootstrap
 type: source
-source: raw/2026-10-18-home-cluster-bootstrap.md
+source: raw/2026-12-06-home-cluster-bootstrap-21c1bc5.md
+previous_sources:
+  - raw/2026-10-18-home-cluster-bootstrap.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/2ce9069c102d7eda4c430078c05a2c400befe730/docs/src/notes/bootstrap.md
-commit: 2ce9069
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/bootstrap.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, bootstrap, runbook]
 ---
 
@@ -34,6 +36,8 @@ How to build the [[home-cluster]] from bare hardware. `task bootstrap:apps` does
 ## Data and quotes
 
 > "If all goes well the cluster should come up based on the last available Volsync snapshot, which runs daily."
+
+Version `21c1bc5` added a three-step flow (prepare hardware, install core services, reconcile with Flux) and says to recover PostgreSQL first during a rebuild. The page no longer says the bootstrap is "mostly automated".
 
 ## Connections
 

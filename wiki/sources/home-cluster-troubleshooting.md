@@ -1,12 +1,14 @@
 ---
 title: home-cluster docs — Troubleshooting
 type: source
-source: raw/2026-10-18-home-cluster-troubleshooting.md
+source: raw/2026-12-06-home-cluster-troubleshooting-21c1bc5.md
+previous_sources:
+  - raw/2026-10-18-home-cluster-troubleshooting.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/2ce9069c102d7eda4c430078c05a2c400befe730/docs/src/notes/troubleshooting.md
-commit: 2ce9069
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/troubleshooting.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, troubleshooting, runbook]
 ---
 
@@ -34,6 +36,8 @@ Diagnostic commands and fixes for common pod, Flux, node, network, DNS and certi
 ## Data and quotes
 
 None.
+
+Version `21c1bc5` added a "Start with the symptom" table and a "Related runbooks" footer. Diagnostics are unchanged.
 
 ## Connections
 

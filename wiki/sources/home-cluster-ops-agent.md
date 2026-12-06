@@ -6,11 +6,15 @@ author: Mike Chester
 url: https://github.com/mchestr/home-cluster/blob/e36a8c83c6e8a21f1dfffbb167aee922365a2917/.claude/agents/ops.md
 commit: e36a8c8
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, agents, ai]
+removed_upstream: 21c1bc5
 ---
 
 # home-cluster ops agent
+
+> [!note] Removed upstream
+> Commit `21c1bc5` no longer has `.claude/agents/ops.md`. The content stays in git history and in the raw file. The `ops` agent is now configured in `.codex/agents/ops.toml` for Kubernetes and Flux diagnosis ([[home-cluster-ai-operations]]). This page describes the Claude subagent.
 
 ## Summary
 

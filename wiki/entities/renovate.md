@@ -4,7 +4,7 @@ type: entity
 kind: software
 aliases: [renovatebot]
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, upgrades, ci]
 ---
 
@@ -22,9 +22,10 @@ Keeps the chart, image, Talos and Kubernetes versions in the [[home-cluster]] re
 - Rules: `.renovaterc.json5` ([[home-cluster-upgrade-procedures]], [[home-cluster-agents-md]]). Version `eff692f` of the docs named `.github/renovate/autoMerge.json5`.
 - Commit types: `feat(container)` for minor and `fix(container)` for patch and digest; majors and `0.x` minors use `!`; `chore(github-release)`; `ci(github-action)`. They come from the `home-operations/renovate-presets` preset ([[home-cluster-agents-md]]).
 - Exception: Renovate's own majors (`renovatebot/renovate`) also automerge ([[home-cluster-agents-md]]).
-- Renovate runs in the cluster: `renovate-operator` in the `renovate` namespace starts a job each hour for each repository in `discoveryFilters` of `renovatejob.yaml`, as the `mchesterbot` GitHub App. The UI is `renovate.chestr.dev` ([[home-cluster-agents-md]]).
+- Renovate runs in the cluster: `renovate-operator` in the `renovate` namespace starts a job each hour for each repository in `discoveryFilters` of `renovatejob.yaml`, as the `bortybot` GitHub App (`mchesterbot` until `924c31d`). The UI is `renovate.chestr.dev` ([[home-cluster-agents-md]]).
 - Commit scopes: `feat|fix|chore(container)`, `feat|fix(helm)`, `feat|fix(github-release)`. Majors add `!` ([[home-cluster-agents-md]]).
-- The AI [[renovate-risk-review]] rates each PR before automerge.
+- [[renovate-risk-review]] rates each PR. At `21c1bc5` the gate is the [[kritika]] `Kritika / Review` status (4/5 for in-repo Renovate PRs) beside `CI Success` ([[home-cluster-upgrade-procedures]]).
+- At `21c1bc5` the docs say eligible updates automerge after CI passes and the minimum release age. Renovate majors and Grafana dashboard revisions can also automerge. The package rules in `.renovaterc.json5` define the exceptions ([[home-cluster-upgrade-procedures]]).
 - A red flux-local check (now flate) on any PR holds back every automerge ([[home-cluster-waitlist-readme]]).
 - CI builds each Renovate branch with flate and risk-assesses the rendered diff before automerge ([[home-cluster-readme]]).
 - Renovate bumps the [[tuppr]] target versions and the Talos `extraManifests` URLs ([[home-cluster-upgrade-procedures]]).

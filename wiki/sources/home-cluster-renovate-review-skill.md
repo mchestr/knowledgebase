@@ -9,11 +9,15 @@ author: Mike Chester
 url: https://github.com/mchestr/home-cluster/blob/bc9a0546169bb64bee4f2312243504a43cce92db/.claude/skills/renovate-review/SKILL.md
 commit: bc9a054
 created: 2026-10-18
-updated: 2026-11-15
+updated: 2026-12-06
 tags: [home-cluster, renovate, ai, ci]
+removed_upstream: 21c1bc5
 ---
 
 # home-cluster renovate-review skill
+
+> [!note] Removed upstream
+> Commit `21c1bc5` no longer has `.claude/skills/renovate-review/SKILL.md`. The content stays in git history and in the raw file. A `renovate-review` skill now lives at `.agents/skills/renovate-review/SKILL.md`, and `AGENTS.md` has a "Code Review Rules" section for hosted Codex review ([[home-cluster-ai-operations]], [[home-cluster-agents-md]]). The CI workflow `renovate-risk.yaml` is no longer named in the docs.
 
 ## Summary
 

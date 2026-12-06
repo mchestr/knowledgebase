@@ -8,11 +8,15 @@ author: Mike Chester
 url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/.claude/skills/add-app/SKILL.md
 commit: 924c31d
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, agents, runbook]
+removed_upstream: 21c1bc5
 ---
 
 # home-cluster add-app skill
+
+> [!note] Removed upstream
+> Commit `21c1bc5` no longer has `.claude/skills/add-app/SKILL.md`. The content stays in git history and in the raw file. The `add-app` skill now lives at `.agents/skills/add-app/SKILL.md` ([[home-cluster-ai-operations]]). This page describes the old Claude path; the sources do not say how the content changed.
 
 ## Summary
 

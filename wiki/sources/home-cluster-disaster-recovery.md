@@ -1,12 +1,14 @@
 ---
 title: home-cluster docs — Disaster Recovery
 type: source
-source: raw/2026-10-18-home-cluster-disaster-recovery.md
+source: raw/2026-12-06-home-cluster-disaster-recovery-21c1bc5.md
+previous_sources:
+  - raw/2026-10-18-home-cluster-disaster-recovery.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/2ce9069c102d7eda4c430078c05a2c400befe730/docs/src/notes/disaster-recovery.md
-commit: 2ce9069
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/disaster-recovery.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, backup, runbook]
 ---
 
@@ -33,6 +35,8 @@ The backup design and the recovery procedures for app data, a failed node, a com
 > "WARNING: Do not set `cnpg.io/skipEmptyWalArchiveCheck`. Two Clusters that write to one `serverName` can destroy its backups."
 
 > "The CNPG 1.30 operator warns that CNPG 1.31.0 removes `barmanObjectStore`."
+
+Version `21c1bc5` added a restore-route diagram, a table of what was lost against recovery source and cadence, and a situation-to-path table. It dropped the short bullet list of backup types; the procedures are unchanged.
 
 ## Connections
 

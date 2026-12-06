@@ -3,7 +3,7 @@
     "repo": "mchestr/home-cluster",
     "branch": "main",
     "slug_prefix": "home-cluster",
-    "ingested": "f836cbca2150b498e42405c96e2be86e08372539",
+    "ingested": "21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8",
     "paths": [
       "README.md",
       "AGENTS.md",
@@ -24,7 +24,7 @@
           "kubernetes/apps/*",
           "kubernetes/components/*"
         ],
-        "generated": "f836cbca2150b498e42405c96e2be86e08372539"
+        "generated": "21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8"
       }
     ]
   }

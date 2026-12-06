@@ -1,14 +1,15 @@
 ---
 title: home-cluster AGENTS.md
 type: source
-source: raw/2026-11-08-home-cluster-agents-md-924c31d.md
+source: raw/2026-12-06-home-cluster-agents-md-21c1bc5.md
 previous_sources:
+  - raw/2026-11-08-home-cluster-agents-md-924c31d.md
   - raw/2026-10-18-home-cluster-agents-md.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/AGENTS.md
-commit: 924c31d
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/AGENTS.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, agents, conventions]
 ---
 
@@ -31,11 +32,14 @@ Guidance for AI coding agents in the [[home-cluster]] repository. `CLAUDE.md` im
 - The `dragonfly` component adds a network policy and a pod monitor. Use `DRAGONFLY_REPLICAS: 3` for anything that must survive a node reboot.
 - Storage classes: `ceph-block` (RWO, default) and `openebs-hostpath` (VolSync caches, CNPG, ARC runner work volumes).
 - Talos configs are Jinja2 templates, rendered with `minijinja-cli` and filled with `op inject`. `talosctl apply-config --dry-run` shows a change first.
-- [[in-cluster-ai-stack]]: [[litellm]] (OpenRouter, no local GPU), text-embeddings (TEI, `bge-small-en-v1.5`), [[memini]] at `memini.chestr.dev`.
+- [[in-cluster-ai-stack]]: `codex` ([[codex-remote-control]]) and [[memini]] at `memini.chestr.dev` (OpenAI API for embeddings and chat). Until `924c31d` it listed [[litellm]] (OpenRouter) and text-embeddings (TEI, `bge-small-en-v1.5`).
 - [[gatus]] status page at `status.chestr.dev`, fed by `gatus-sidecar` from every HTTPRoute. Opt out with `gatus.home-operations.com/enabled: "false"`.
 - Commit scopes: `feat|fix(container)` (`feat` for minor, `fix` for patch and digest), `feat|fix(helm)`, `chore(github-release)`, `ci(github-action)`, `feat|fix(<app>)`, `chore:`. Majors and `0.x` minor bumps use `!`. The types and scopes come from the `home-operations/renovate-presets` preset.
-- [[renovate]] runs in the cluster through `renovate-operator`, each hour, as the `mchesterbot` GitHub App. Renovate's own majors also automerge. The rules are in `.renovaterc.json5`.
+- [[renovate]] runs in the cluster through `renovate-operator`, each hour, as the `bortybot` GitHub App (`mchesterbot` until `924c31d`). Renovate's own majors also automerge. The rules are in `.renovaterc.json5`.
 - CI: `.github/workflows/ci.yaml` runs every PR check and reports one `CI Success` status. It runs Flate Test (flate builds every Kustomization and renders every HelmRelease), the risk assessment, Flux Diff (a PR comment with changed `HelmRelease` and `Kustomization` resources), image pre-pulls, actionlint and zizmor. The `Changed Files` job also validates `.renovaterc.json5`. Each job runs only when its files change.
+- Code Review Rules (new in `21c1bc5`): hosted Codex review checks every changed file against the merge base, traces dependency updates through release notes and chart defaults, uses the `flate` CI artifact as evidence, checks cluster configuration (secrets, network policies, PVCs, backups) and rates risk high, medium or low by effect on this cluster. See [[renovate-risk-review]].
+- Home Assistant configuration is not in Git. It lives on the PVC of `default/home-assistant` at `/config` and is changed in the pod with the `home-assistant-config` skill.
+- [[kritika]] publishes `Kritika / Review`, enforced beside `CI Success`, with a 4/5 threshold for in-repo Renovate PRs.
 - Knowledge base: common issues, SOPs and incident history live in the `mchestr/knowledgebase` wiki. Agents read `wiki/index.md` and the matching `wiki/issues/` and `wiki/sops/` pages before they troubleshoot, follow an SOP when one exists, and offer to record a new problem with the `kb-ingest` skill. Do not write personal information there, because the repository is public.
 
 ## Data and quotes
@@ -43,6 +47,8 @@ Guidance for AI coding agents in the [[home-cluster]] repository. `CLAUDE.md` im
 > "Images and OCI charts outside Docker Hub get no minimum age and merge once the risk assessment passes."
 
 Version `924c31d` added the "Knowledge Base" section, replaced `flux-local` and `flux-diff` with `ci.yaml`, changed the commit-type table, and moved the Renovate rules from `.github/renovate/autoMerge.json5` to `.renovaterc.json5`. Version `e36a8c8` listed `chore(container)` and `feat|fix(github-release)`.
+
+Version `21c1bc5` replaced the in-cluster Claude Code, [[litellm]] and text-embeddings entries with `codex` ([[codex-remote-control]]), moved memini to the OpenAI API, added a Home Assistant section (config lives on the PVC, edited by the `home-assistant-config` skill), moved the Renovate GitHub App to `bortybot`, added [[kritika]] as a merge check, and added a long "Code Review Rules" section for hosted Codex review.
 
 ## Connections
 

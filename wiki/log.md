@@ -97,3 +97,12 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Updated sources: home-cluster-app-inventory.
 - Updated: app-inventory, authelia, gatus, overview.
 - Changes: image bumps only, including `postgres-init` 18 to 19 in every cnpg app (still 96 Kustomizations, no policy or dependsOn change).
+
+## [2026-12-06] ingest | home-cluster at 21c1bc5
+
+- Source: home-cluster commit 21c1bc5. Unattended re-ingest: 14 changed sources, 3 added, 7 removed upstream. New raw files: `raw/2026-12-06-home-cluster-*-21c1bc5.md`.
+- Created: home-cluster-ai-operations, home-cluster-codex-readme, home-cluster-hardware, codex-remote-control, hermes, kritika.
+- Updated sources: home-cluster-agents-md, home-cluster-readme, home-cluster-application-deployment, home-cluster-bootstrap, home-cluster-disaster-recovery, home-cluster-networking, home-cluster-node-management, home-cluster-observability, home-cluster-secrets-management, home-cluster-storage-operations, home-cluster-troubleshooting, home-cluster-upgrade-procedures, home-cluster-workstation-setup, home-cluster-app-inventory.
+- Marked removed upstream: home-cluster-add-app-skill, home-cluster-ops-agent, home-cluster-renovate-review-skill, home-cluster-volsync-restore-skill, home-cluster-renovate-risk-prompt, home-cluster-claude-code-readme, home-cluster-claude-code-agent-instructions.
+- Updated: claude-code-remote-control, litellm, memini, kube-prometheus-stack, renovate, home-cluster, in-cluster-ai-stack, renovate-risk-review, app-inventory, security-posture, overview, index.
+- Changes: Codex replaced Claude Code; LiteLLM and text-embeddings removed; memini uses the OpenAI API; Kritika gates Renovate PRs; Hermes and Signal added; Code Review Rules added to AGENTS.md; docs gained diagrams and runbook links (98 Kustomizations).

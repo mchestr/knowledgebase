@@ -1,15 +1,16 @@
 ---
 title: home-cluster docs — Upgrade Procedures
 type: source
-source: raw/2026-11-08-home-cluster-upgrade-procedures-924c31d.md
+source: raw/2026-12-06-home-cluster-upgrade-procedures-21c1bc5.md
 previous_sources:
+  - raw/2026-11-08-home-cluster-upgrade-procedures-924c31d.md
   - raw/2026-10-18-home-cluster-upgrade-procedures-eff692f.md
   - raw/2026-10-18-home-cluster-upgrade-procedures.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/docs/src/notes/upgrade-procedures.md
-commit: 924c31d
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/upgrade-procedures.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, upgrades, runbook]
 ---
 
@@ -39,6 +40,8 @@ How [[talos-linux]], Kubernetes, Flux and Helm charts are upgraded, and how to r
 > "Updates from Docker Hub, GitHub, Helm repos and npm must also be 2 days old (3 days for GitHub Actions). Images and OCI charts on other registries have no release dates, so they get no minimum age."
 
 Version `924c31d` changed only the rules file path, from `.github/renovate/autoMerge.json5` to `.renovaterc.json5`. Version `eff692f` changed the Renovate rules, the current Talos and Kubernetes versions, and the manual upgrade example. Version `2ce9069` said only "once they're 2 days old" and used `v1.13.10` in the example.
+
+Version `21c1bc5` rewrote the Renovate paragraph, added the [[kritika]] gate (`Kritika / Review` must score at least 4/5 on in-repo Renovate PRs), a rollout step to require it beside `CI Success`, a three-step retry procedure (comment `@bortybot review`), and a "Related runbooks" footer. It also says Renovate majors and Grafana dashboard revisions can automerge.
 
 ## Connections
 

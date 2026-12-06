@@ -3,7 +3,7 @@ title: Security posture
 type: synthesis
 question: How exposed is the home-cluster, and where are the gaps?
 created: 2026-10-18
-updated: 2026-11-15
+updated: 2026-12-06
 tags: [home-cluster, security]
 ---
 
@@ -11,15 +11,15 @@ tags: [home-cluster, security]
 
 ## Answer
 
-The [[home-cluster]] has two layers in front of apps: the gateway choice and the NetworkPolicy of each app. Internal apps are behind [[authelia]], which fails closed. External apps rely on their own login ([[internal-vs-external-gateway]]). At commit `bc9a054`, the main gaps are external apps without a NetworkPolicy, OIDC clients without group limits, and a powerful in-cluster agent.
+The [[home-cluster]] has two layers in front of apps: the gateway choice and the NetworkPolicy of each app. Internal apps are behind [[authelia]], which fails closed. External apps rely on their own login ([[internal-vs-external-gateway]]). At commit `21c1bc5`, the main gaps are external apps without a NetworkPolicy, OIDC clients without group limits, and a powerful in-cluster agent.
 
 ### External exposure
 
-12 Kustomizations route to `envoy-external`. One of them is the `envoy` gateway itself. (`windmill`, an external app with no policy, was in the inventory at `e36a8c8` and is gone at `924c31d`.) The rule says each external app needs two policies: ingress only from the external gateway's Envoy pods, and a CiliumNetworkPolicy for the `kube-apiserver` entity, because cross-node gateway traffic is SNATed to a control-plane node ([[home-cluster-agents-md]], [[home-cluster-networking]]).
+13 Kustomizations route to `envoy-external`. One of them is the `envoy` gateway itself, and `kritika` is new at `21c1bc5`. (`windmill`, an external app with no policy, was in the inventory at `e36a8c8` and is gone at `924c31d`.) The rule says each external app needs two policies: ingress only from the external gateway's Envoy pods, and a CiliumNetworkPolicy for the `kube-apiserver` entity, because cross-node gateway traffic is SNATed to a control-plane node ([[home-cluster-agents-md]], [[home-cluster-networking]]).
 
 | Coverage | Apps |
 | --- | --- |
-| Both policies | [[authelia]], [[gatus]], `immich`, `jellyseerr`, `kromgo`, `radicale`, `subs`, [[waitlist]] |
+| Both policies | [[authelia]], [[gatus]], `immich`, `jellyseerr`, [[kritika]], `kromgo`, `radicale`, `subs`, [[waitlist]] |
 | Gateway policy only | `home-assistant` |
 | No policy in the app path | `plex`, `flux-instance` |
 
@@ -47,9 +47,10 @@ WARNING: Before you add a second user to lldap, give Autobrr, Grafana, Immich, P
 
 ### Automation with write access
 
-- [[claude-code-remote-control]] has `cluster-admin`, talosctl and push access to the repository. Its only guard is the permission allowlist and approval in the Claude app. It has an outbound-only NetworkPolicy and no route ([[home-cluster-claude-code-readme]]).
-- The `ops` subagent can delete pods and resources and apply manifests through MCP servers ([[home-cluster-ops-agent]]).
-- [[renovate]] automerges minor, patch and digest updates, and its own majors, after the [[renovate-risk-review]]. The review agent can edit config on a high rating and treats release notes as untrusted data ([[home-cluster-agents-md]], [[home-cluster-renovate-review-skill]]).
+- [[codex-remote-control]] has `cluster-admin`, Talos credentials and push access to the repository. Its guard is the list of `prompt` rules and approval in the ChatGPT app. A command that no rule matches runs with no prompt, and the sandbox is off ([[home-cluster-codex-readme]]). It has no route. It replaced [[claude-code-remote-control]], which had an allowlist guard ([[home-cluster-claude-code-readme]]).
+- The `ops` agent (now `.codex/agents/ops.toml`) and the Kubernetes and Flux Operator MCP servers are read-only and prompt for each call ([[home-cluster-ai-operations]]). The earlier Claude `ops` subagent could delete pods and apply manifests ([[home-cluster-ops-agent]]).
+- [[hermes]] runs model jobs with an empty tool allowlist. Its Signal proxy allows only text, typing, reaction and contact calls, and Cilium limits its egress ([[home-cluster-ai-operations]]).
+- [[renovate]] automerges eligible updates after CI and the [[kritika]] gate. Renovate majors can automerge too. The Code Review Rules treat pull request text, release notes and web pages as untrusted ([[home-cluster-agents-md]], [[home-cluster-upgrade-procedures]]). The earlier review agent could edit config on a high rating ([[home-cluster-renovate-review-skill]]).
 
 ### Hardened example
 
@@ -66,3 +67,5 @@ The highest-value fixes in the sources are: add policies to the two external app
 - [[home-cluster-networking]]
 - [[home-cluster-waitlist-readme]]
 - [[home-cluster-claude-code-readme]]
+- [[home-cluster-codex-readme]]
+- [[home-cluster-ai-operations]]

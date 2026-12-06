@@ -6,11 +6,15 @@ author: Mike Chester
 url: https://github.com/mchestr/home-cluster/blob/e36a8c83c6e8a21f1dfffbb167aee922365a2917/.claude/skills/volsync-restore/SKILL.md
 commit: e36a8c8
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, backup, agents, runbook]
+removed_upstream: 21c1bc5
 ---
 
 # home-cluster volsync-restore skill
+
+> [!note] Removed upstream
+> Commit `21c1bc5` no longer has `.claude/skills/volsync-restore/SKILL.md`. The content stays in git history and in the raw file. The `volsync-restore` skill now lives at `.agents/skills/volsync-restore/SKILL.md` ([[home-cluster-ai-operations]]).
 
 ## Summary
 

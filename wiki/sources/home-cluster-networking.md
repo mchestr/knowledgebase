@@ -1,16 +1,17 @@
 ---
 title: home-cluster docs — Home Network Setup
 type: source
-source: raw/2026-11-08-home-cluster-networking-924c31d.md
+source: raw/2026-12-06-home-cluster-networking-21c1bc5.md
 previous_sources:
+  - raw/2026-11-08-home-cluster-networking-924c31d.md
   - raw/2026-10-18-home-cluster-networking-fa79b82.md
   - raw/2026-10-18-home-cluster-networking-e36a8c8.md
   - raw/2026-10-18-home-cluster-networking.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/docs/src/notes/networking.md
-commit: 924c31d
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/networking.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-06
 tags: [home-cluster, networking]
 ---
 
@@ -47,6 +48,8 @@ Management: PiKVM V4 Mini, CyberPower UPS, UniFi PDU Pro.
 Version `924c31d` removed the Jellyfin service (`10.0.20.70`) from the ingress diagram. Version `fa79b82` and earlier listed it. The same commit removed `jellyfin` from the app inventory ([[home-cluster-app-inventory]]).
 
 Version `fa79b82` names `default/radicale` and `waitlist` as the reference NetworkPolicy implementations. Versions `2ce9069` to `e36a8c8` named `home-assistant` and `waitlist`.
+
+Version `21c1bc5` added a summary flow, collapsible full topology, a private-versus-public ingress diagram and a Thunderbolt address cycle (m0 `.10`, m1 `.11`, m2 `.12` in `169.254.255.0/24`). The topology diagram no longer uses an emoji or per-class colours. Facts are unchanged.
 
 ## Connections
 

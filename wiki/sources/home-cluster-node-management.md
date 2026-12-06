@@ -1,12 +1,14 @@
 ---
 title: home-cluster docs — Node Management
 type: source
-source: raw/2026-10-18-home-cluster-node-management.md
+source: raw/2026-12-06-home-cluster-node-management-21c1bc5.md
+previous_sources:
+  - raw/2026-10-18-home-cluster-node-management.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/2ce9069c102d7eda4c430078c05a2c400befe730/docs/src/notes/node-management.md
-commit: 2ce9069
+url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/node-management.md
+commit: 21c1bc5
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-06
 tags: [home-cluster, talos, runbook]
 ---
 
@@ -38,6 +40,8 @@ How to configure, reboot, maintain, add and remove [[talos-linux]] nodes in the 
 ## Data and quotes
 
 > "`reboot` was removed in Talos 1.14; use `task talos:reboot-node` afterwards instead"
+
+Version `21c1bc5` changed the intro text and added a "Related runbooks" footer. Procedures are unchanged.
 
 ## Connections
 
