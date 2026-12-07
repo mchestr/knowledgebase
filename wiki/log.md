@@ -106,3 +106,7 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Marked removed upstream: home-cluster-add-app-skill, home-cluster-ops-agent, home-cluster-renovate-review-skill, home-cluster-volsync-restore-skill, home-cluster-renovate-risk-prompt, home-cluster-claude-code-readme, home-cluster-claude-code-agent-instructions.
 - Updated: claude-code-remote-control, litellm, memini, kube-prometheus-stack, renovate, home-cluster, in-cluster-ai-stack, renovate-risk-review, app-inventory, security-posture, overview, index.
 - Changes: Codex replaced Claude Code; LiteLLM and text-embeddings removed; memini uses the OpenAI API; Kritika gates Renovate PRs; Hermes and Signal added; Code Review Rules added to AGENTS.md; docs gained diagrams and runbook links (98 Kustomizations).
+
+## [2026-12-07] lint | Weekly health check
+
+- No pages changed. `python3 scripts/lint.py` reports 0 errors and 0 warnings.
