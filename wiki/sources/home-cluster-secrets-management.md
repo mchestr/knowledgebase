@@ -1,14 +1,15 @@
 ---
 title: home-cluster docs — Secrets Management
 type: source
-source: raw/2026-12-06-home-cluster-secrets-management-21c1bc5.md
+source: raw/2026-12-13-home-cluster-secrets-management-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-secrets-management-21c1bc5.md
   - raw/2026-10-18-home-cluster-secrets-management.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/secrets-management.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/secrets-management.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, secrets, runbook]
 ---
 
@@ -34,6 +35,8 @@ How secrets flow from 1Password into the cluster with [[external-secrets]], and 
 None.
 
 Version `21c1bc5` replaced the text flow with a diagram (vault, 1Password Connect, External Secrets Operator, Kubernetes Secret) and a new intro. Procedures are unchanged.
+
+Version `f9e812c` replaced the Mermaid diagram with an included map, `secrets-map.html`. The vault name is written `Kubernetes` instead of `kubernetes`. The `op://kubernetes/...` references are unchanged.
 
 ## Connections
 

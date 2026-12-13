@@ -1,20 +1,22 @@
 ---
 title: home-cluster ops agent
 type: source
-source: raw/2026-10-18-home-cluster-ops-agent.md
+source: raw/2026-12-13-home-cluster-ops-agent-f9e812c.md
+previous_sources:
+  - raw/2026-10-18-home-cluster-ops-agent.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/e36a8c83c6e8a21f1dfffbb167aee922365a2917/.claude/agents/ops.md
-commit: e36a8c8
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/.claude/agents/ops.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, agents, ai]
 removed_upstream: 21c1bc5
 ---
 
 # home-cluster ops agent
 
-> [!note] Removed upstream
-> Commit `21c1bc5` no longer has `.claude/agents/ops.md`. The content stays in git history and in the raw file. The `ops` agent is now configured in `.codex/agents/ops.toml` for Kubernetes and Flux diagnosis ([[home-cluster-ai-operations]]). This page describes the Claude subagent.
+> [!note] Removed, then restored upstream
+> Commit `21c1bc5` removed `.claude/agents/ops.md` and moved the `ops` agent to `.codex/agents/ops.toml`. Commit `f9e812c` has `.claude/agents/ops.md` again, with the same content as `e36a8c8` ([[home-cluster-ai-operations]]).
 
 ## Summary
 
@@ -30,6 +32,8 @@ A Claude Code subagent definition (`ops`, model sonnet) for cluster operations: 
 ## Data and quotes
 
 None.
+
+Version `f9e812c` has the file again at `.claude/agents/ops.md`. Only the URL line changed, so the content matches `e36a8c8`.
 
 ## Connections
 

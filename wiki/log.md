@@ -106,3 +106,11 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Marked removed upstream: home-cluster-add-app-skill, home-cluster-ops-agent, home-cluster-renovate-review-skill, home-cluster-volsync-restore-skill, home-cluster-renovate-risk-prompt, home-cluster-claude-code-readme, home-cluster-claude-code-agent-instructions.
 - Updated: claude-code-remote-control, litellm, memini, kube-prometheus-stack, renovate, home-cluster, in-cluster-ai-stack, renovate-risk-review, app-inventory, security-posture, overview, index.
 - Changes: Codex replaced Claude Code; LiteLLM and text-embeddings removed; memini uses the OpenAI API; Kritika gates Renovate PRs; Hermes and Signal added; Code Review Rules added to AGENTS.md; docs gained diagrams and runbook links (98 Kustomizations).
+
+## [2026-12-13] ingest | Weekly re-ingest of home-cluster at f9e812c
+- Created: wiki/sources/home-cluster-faq.md, wiki/sources/home-cluster-network-reference.md, wiki/sources/home-cluster-observability-reference.md, wiki/sources/home-cluster-storage.md
+- Changed sources (new version f9e812c): home-cluster-agents-md, home-cluster-ai-operations, home-cluster-app-inventory, home-cluster-application-deployment, home-cluster-bootstrap, home-cluster-claude-code-agent-instructions, home-cluster-claude-code-readme, home-cluster-disaster-recovery, home-cluster-hardware, home-cluster-networking, home-cluster-observability, home-cluster-ops-agent, home-cluster-readme, home-cluster-secrets-management, home-cluster-storage-operations, home-cluster-upgrade-procedures
+- Removed upstream: wiki/sources/home-cluster-codex-readme.md
+- Changed entities and concepts: claude-code-remote-control, codex-remote-control, hermes, kritika, flux, gatus, kube-prometheus-stack, victorialogs, volsync, rook-ceph, ms-01, home-cluster, in-cluster-ai-stack, app-deployment-pattern, backup-strategy, bgp-load-balancing, internal-vs-external-gateway, split-horizon-dns, thunderbolt-ring-network, renovate-risk-review
+- Changed syntheses: app-inventory, security-posture
+- Changed: wiki/overview.md, wiki/index.md

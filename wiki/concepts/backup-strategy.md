@@ -3,7 +3,7 @@ title: Backup strategy
 type: concept
 aliases: [backups]
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-13
 tags: [home-cluster, backup]
 ---
 
@@ -29,6 +29,8 @@ Checks:
 - [[cloudnative-pg]]: a recovery test into a scratch Cluster each quarter.
 
 Not covered: `openebs-hostpath` volumes are node-local. CNPG rebuilds its replicas from the primary. VolSync rebuilds its caches ([[home-cluster-disaster-recovery]]).
+Update at `f9e812c`: the `immich` and `postgres17` clusters send backups to R2, and apps on the shared database component also write a dump to the NAS every four hours. The `kritika` database runs one PostgreSQL instance on Ceph and its configuration has no R2 backup ([[home-cluster-storage]]). The `claude-code` PVC is backed up by VolSync ([[claude-code-remote-control]]).
+
 
 ## Evidence
 

@@ -4,7 +4,7 @@ type: entity
 kind: software
 aliases: [Rook, Ceph, ceph-block]
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-13
 tags: [home-cluster, storage]
 ---
 
@@ -22,6 +22,8 @@ Distributed block storage for the [[home-cluster]]. One 2TB NVMe OSD on each nod
 - A `ceph-block` volume cannot attach to another node while its node is down. Use the out-of-service taint ([[node-failure-runbook]]).
 - [[tuppr]] waits for `HEALTH_OK` before it upgrades each node ([[home-cluster-upgrade-procedures]]).
 - Prometheus stores metrics on a 50Gi Ceph volume ([[home-cluster-observability]]).
+- The storage page says Ceph copies Home Assistant's settings across the three nodes over the Thunderbolt links ([[home-cluster-storage]]).
+
 
 ## Commands
 

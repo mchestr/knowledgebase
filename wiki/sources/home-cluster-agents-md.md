@@ -1,15 +1,16 @@
 ---
 title: home-cluster AGENTS.md
 type: source
-source: raw/2026-12-06-home-cluster-agents-md-21c1bc5.md
+source: raw/2026-12-13-home-cluster-agents-md-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-agents-md-21c1bc5.md
   - raw/2026-11-08-home-cluster-agents-md-924c31d.md
   - raw/2026-10-18-home-cluster-agents-md.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/AGENTS.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/AGENTS.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, agents, conventions]
 ---
 
@@ -32,7 +33,7 @@ Guidance for AI coding agents in the [[home-cluster]] repository. `CLAUDE.md` im
 - The `dragonfly` component adds a network policy and a pod monitor. Use `DRAGONFLY_REPLICAS: 3` for anything that must survive a node reboot.
 - Storage classes: `ceph-block` (RWO, default) and `openebs-hostpath` (VolSync caches, CNPG, ARC runner work volumes).
 - Talos configs are Jinja2 templates, rendered with `minijinja-cli` and filled with `op inject`. `talosctl apply-config --dry-run` shows a change first.
-- [[in-cluster-ai-stack]]: `codex` ([[codex-remote-control]]) and [[memini]] at `memini.chestr.dev` (OpenAI API for embeddings and chat). Until `924c31d` it listed [[litellm]] (OpenRouter) and text-embeddings (TEI, `bge-small-en-v1.5`).
+- [[in-cluster-ai-stack]]: `claude-code` ([[claude-code-remote-control]]; `codex` at `21c1bc5`, [[codex-remote-control]]) and [[memini]] at `memini.chestr.dev` (OpenAI API for embeddings and chat). Until `924c31d` it listed [[litellm]] (OpenRouter) and text-embeddings (TEI, `bge-small-en-v1.5`).
 - [[gatus]] status page at `status.chestr.dev`, fed by `gatus-sidecar` from every HTTPRoute. Opt out with `gatus.home-operations.com/enabled: "false"`.
 - Commit scopes: `feat|fix(container)` (`feat` for minor, `fix` for patch and digest), `feat|fix(helm)`, `chore(github-release)`, `ci(github-action)`, `feat|fix(<app>)`, `chore:`. Majors and `0.x` minor bumps use `!`. The types and scopes come from the `home-operations/renovate-presets` preset.
 - [[renovate]] runs in the cluster through `renovate-operator`, each hour, as the `bortybot` GitHub App (`mchesterbot` until `924c31d`). Renovate's own majors also automerge. The rules are in `.renovaterc.json5`.
@@ -49,6 +50,8 @@ Guidance for AI coding agents in the [[home-cluster]] repository. `CLAUDE.md` im
 Version `924c31d` added the "Knowledge Base" section, replaced `flux-local` and `flux-diff` with `ci.yaml`, changed the commit-type table, and moved the Renovate rules from `.github/renovate/autoMerge.json5` to `.renovaterc.json5`. Version `e36a8c8` listed `chore(container)` and `feat|fix(github-release)`.
 
 Version `21c1bc5` replaced the in-cluster Claude Code, [[litellm]] and text-embeddings entries with `codex` ([[codex-remote-control]]), moved memini to the OpenAI API, added a Home Assistant section (config lives on the PVC, edited by the `home-assistant-config` skill), moved the Renovate GitHub App to `bortybot`, added [[kritika]] as a merge check, and added a long "Code Review Rules" section for hosted Codex review.
+
+Version `f9e812c` moved the in-cluster agent from Codex back to Claude Code: the `ai` entry is `claude-code` ([[claude-code-remote-control]]) with its own login, PVC and 1Password item, its allowlist is `.claude/settings.json`, and `.claude/skills` links to `.agents/skills`. The container installs Task again. The knowledge base clone at `~/knowledgebase` belongs to the Claude Code server. CI no longer tests Codex startup. A new "Routine PR and rollout checks" list gives seven read steps (`gh pr view`, one `gh pr checks --required --watch`, `gh run view --log`, verify the head commit, `flux get kustomization`, `kubectl get deployment`, read-only pod, event and log MCP tools). The general `gh api` command needs approval for each call. Native tool updates in `claude-code/app/resources/` and `hermes/app/bootstrap/` check the Linux amd64 asset used by `install-tools.sh` against `tools.env`.
 
 ## Connections
 

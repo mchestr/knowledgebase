@@ -4,7 +4,7 @@ type: entity
 kind: software
 aliases: [Volsync, ReplicationSource, ReplicationDestination]
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-13
 tags: [home-cluster, backup]
 ---
 
@@ -25,6 +25,8 @@ Backs up each app PVC to Cloudflare R2 each day with restic, and restores it ([[
 - A monthly `<app>-volsync-check` CronJob runs `restic check --read-data-subset=10%`. A failure raises `KubeJobFailed` ([[home-cluster-disaster-recovery]]).
 - Cache volumes are `volsync-*-cache` on `openebs-hostpath`. After a node reset, delete them. VolSync makes them again ([[home-cluster-disaster-recovery]]).
 - [[tuppr]] waits until no VolSync backup runs before it upgrades a node ([[home-cluster-upgrade-procedures]]).
+- At `f9e812c` the `claude-code` PVC (20Gi) uses the VolSync component, so the claude.ai login is in the R2 backup. Its restore needs a pause of the ReplicationSource first ([[home-cluster-claude-code-readme]], [[claude-code-remote-control]]).
+
 
 ## Commands
 

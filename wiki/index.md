@@ -10,28 +10,32 @@ Keep entries in alphabetical order inside each section.
 ## Sources
 
 - [[home-cluster-add-app-skill]] — home-cluster agent skill: add an app, build like Flux, open a PR (removed upstream in 21c1bc5).
-- [[home-cluster-agents-md]] — home-cluster AGENTS.md: repo conventions, components, Codex, Code Review Rules, Renovate in-cluster.
-- [[home-cluster-ai-operations]] — home-cluster docs: Codex pod, skills, review gates, Hermes triage, Kritika.
-- [[home-cluster-app-inventory]] — Generated table of 98 Flux Kustomizations with gateway and policy coverage.
+- [[home-cluster-agents-md]] — home-cluster AGENTS.md: repo conventions, components, Claude Code, Code Review Rules, PR checks, Renovate in-cluster.
+- [[home-cluster-ai-operations]] — home-cluster docs: Claude Code pod, skills, review gates, Hermes Webapp, Kritika.
+- [[home-cluster-app-inventory]] — Generated table of 99 Flux Kustomizations with gateway and policy coverage.
 - [[home-cluster-application-deployment]] — home-cluster docs: Flux app layout, components, HelmRelease rules, gateway choice.
 - [[home-cluster-authelia-readme]] — home-cluster: make an Authelia OIDC client and store it in 1Password.
 - [[home-cluster-bootstrap]] — home-cluster docs: Talos ISO, MS-01 Secure Boot, bootstrap order before Flux.
 - [[home-cluster-cilium-config-readme]] — home-cluster: UniFi BGP config that peers with Cilium.
-- [[home-cluster-claude-code-agent-instructions]] — home-cluster: STE writing rules and knowledge base rules for the in-cluster Claude Code (removed upstream in 21c1bc5).
-- [[home-cluster-claude-code-readme]] — home-cluster: in-cluster Claude Code Remote Control setup and limits (removed upstream in 21c1bc5).
+- [[home-cluster-claude-code-agent-instructions]] — home-cluster: STE writing rules and knowledge base rules for the in-cluster Claude Code (removed in 21c1bc5, restored in f9e812c).
+- [[home-cluster-claude-code-readme]] — home-cluster: in-cluster Claude Code Remote Control setup, auto mode, guards and PVC restore (removed in 21c1bc5, restored in f9e812c).
 - [[home-cluster-cnpg-component-readme]] — home-cluster: make CNPG database credentials in 1Password.
-- [[home-cluster-codex-readme]] — home-cluster: in-cluster Codex Remote Control setup, approval rules and limits.
+- [[home-cluster-codex-readme]] — home-cluster: in-cluster Codex Remote Control setup, approval rules and limits (removed upstream in f9e812c).
 - [[home-cluster-disaster-recovery]] — home-cluster docs: backup design, VolSync, node failure, full loss, CNPG recovery and tests.
-- [[home-cluster-hardware]] — home-cluster docs: hardware table, service layers, repository map.
-- [[home-cluster-networking]] — home-cluster docs: subnets, BGP, two gateways, split DNS, Thunderbolt ring.
+- [[home-cluster-faq]] — home-cluster docs: why VictoriaLogs, two gateways, RetryOnFailure, Claude Code over Codex.
+- [[home-cluster-hardware]] — home-cluster docs: rack summary and links to the topic pages.
+- [[home-cluster-network-reference]] — home-cluster docs: subnets, BGP, gateway rules, device addresses, Thunderbolt cables.
+- [[home-cluster-networking]] — home-cluster docs: network architecture summary, Plex paths, node links.
 - [[home-cluster-node-management]] — home-cluster docs: Talos config, reboot, maintenance, add and remove nodes.
-- [[home-cluster-observability]] — home-cluster docs: Prometheus, Fluent Bit, VictoriaLogs, alerting, external checks.
-- [[home-cluster-ops-agent]] — home-cluster: Claude ops subagent with kubernetes and flux-operator MCP tools (removed upstream in 21c1bc5).
+- [[home-cluster-observability]] — home-cluster docs: observability map, Pushover alerts, off-cluster checks.
+- [[home-cluster-observability-reference]] — home-cluster docs: retention, alert routing, log rules, external checks.
+- [[home-cluster-ops-agent]] — home-cluster: Claude ops subagent with kubernetes and flux-operator MCP tools (removed in 21c1bc5, restored in f9e812c).
 - [[home-cluster-readme]] — home-cluster README: components, AI Operations, cloud costs, hardware table.
 - [[home-cluster-renovate-review-skill]] — home-cluster: AI prompt that rates Renovate PR risk (removed upstream in 21c1bc5).
 - [[home-cluster-renovate-risk-prompt]] — home-cluster: extra risk-review prompt for hand-written PRs (removed upstream in 21c1bc5).
 - [[home-cluster-rook-ceph-readme]] — home-cluster: Rook-Ceph procedures next to the manifests.
 - [[home-cluster-secrets-management]] — home-cluster docs: 1Password to External Secrets, add, sync, rotate secrets.
+- [[home-cluster-storage]] — home-cluster docs: Ceph, VolSync and database backups by app.
 - [[home-cluster-storage-operations]] — home-cluster docs: Rook-Ceph health, OSD removal and repair, disk cleaning.
 - [[home-cluster-terraform-readme]] — home-cluster: Cloudflare Terraform workspace in Terraform Cloud.
 - [[home-cluster-troubleshooting]] — home-cluster docs: diagnostics for pods, Flux, nodes, network, DNS, certificates.
@@ -46,16 +50,16 @@ Keep entries in alphabetical order inside each section.
 
 - [[authelia]] — SSO and 2FA in front of the internal gateway; fails closed; OIDC provider.
 - [[cilium]] — CNI; LB-IPAM pool 10.0.20.0/24 advertised over BGP.
-- [[claude-code-remote-control]] — Former in-cluster Claude Code server; replaced by Codex in 21c1bc5.
+- [[claude-code-remote-control]] — In-cluster Claude Code server in auto mode; replaced by Codex in 21c1bc5, restored in f9e812c.
 - [[cloudflare-terraform]] — Terraform for the Cloudflare tunnel, rulesets and zone settings.
 - [[cloudflare-tunnel]] — The only internet entry; sends *.chestr.dev to envoy-external.
 - [[cloudnative-pg]] — Postgres operator; postgres17 and immich Clusters; R2 backups and recovery procedure.
-- [[codex-remote-control]] — In-cluster Codex server with cluster-admin; prompt rules are the guard; replaced Claude Code.
+- [[codex-remote-control]] — Former in-cluster Codex server (21c1bc5 only); replaced Claude Code, then was replaced by it.
 - [[envoy-gateway]] — Gateway API with envoy-internal (10.0.20.100) and envoy-external (10.0.20.200).
 - [[external-secrets]] — Copies 1Password items into Kubernetes Secrets through 1Password Connect.
 - [[flux]] — GitOps controller; entry point, central Helm rollback, reconcile commands.
 - [[gatus]] — Status page at status.chestr.dev built from every HTTPRoute.
-- [[hermes]] — Alert triage agent with a Signal channel in the ai namespace.
+- [[hermes]] — Chat agent with an Authelia-protected Webapp and a Signal channel in the ai namespace.
 - [[home-cluster]] — Hub page for the home Kubernetes cluster and its repository.
 - [[home-nas]] — UNAS Pro 8 (4x28TB) at 10.0.40.13; receives 4-hourly database dumps.
 - [[kritika]] — PR review service; Kritika / Review gates Renovate PRs at 4/5.
@@ -81,7 +85,7 @@ Keep entries in alphabetical order inside each section.
 - [[backup-strategy]] — Where each kind of cluster state is backed up and how it comes back.
 - [[bgp-load-balancing]] — Cilium LoadBalancer IPs routed to the UDM over BGP.
 - [[gitops]] — Git as desired state; what Git does not cover.
-- [[in-cluster-ai-stack]] — Codex, Hermes, memini and Kritika; the former LiteLLM and Claude Code stack.
+- [[in-cluster-ai-stack]] — Claude Code, Hermes, memini and Kritika; the former LiteLLM and Codex stack.
 - [[internal-vs-external-gateway]] — Security rules for choosing an app's gateway.
 - [[renovate-risk-review]] — AI review of each PR's risk; hosted Codex rules and Kritika gate since 21c1bc5.
 - [[split-horizon-dns]] — External-DNS writes hostnames to Cloudflare and the UDM.
@@ -89,7 +93,7 @@ Keep entries in alphabetical order inside each section.
 
 ## Syntheses
 
-- [[app-inventory]] — All 98 Kustomizations: namespace, image, gateway, components, policy.
+- [[app-inventory]] — All 99 Kustomizations: namespace, image, gateway, components, policy.
 - [[complete-cluster-loss-runbook]] — Rebuild the cluster from Git, 1Password and R2, including Postgres.
 - [[node-failure-runbook]] — Steps when one node is down: assess, move pods, bring it back.
 - [[security-posture]] — External exposure, NetworkPolicy gaps, OIDC gaps, privileged automation.

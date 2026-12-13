@@ -3,7 +3,7 @@ title: App deployment pattern
 type: concept
 aliases: [new app checklist, app-template]
 created: 2026-10-18
-updated: 2026-11-08
+updated: 2026-12-13
 tags: [home-cluster, flux, runbook]
 ---
 
@@ -33,7 +33,7 @@ Components: `volsync` ([[volsync]]), `cnpg` ([[cloudnative-pg]]), `dragonfly` (R
 
 1. Write `ks.yaml`. Set `targetNamespace`, `dependsOn`, `components` and `postBuild.substitute` (`APP`, and `VOLSYNC_CAPACITY` if needed).
 2. Write `helmrelease.yaml` with `chartRef` `OCIRepository/app-template`.
-3. Add liveness and readiness probes on a real health endpoint. Helm rollback works only when probes fail.
+3. Add liveness and readiness probes on a real health endpoint. Helm can detect an unhealthy app only when the readiness probe keeps the workload unready until the upgrade times out ([[home-cluster-application-deployment]]).
 4. Set `runAsNonRoot` with a fixed UID/GID. Set `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, `capabilities.drop: [ALL]`.
 5. Set a CPU request and a memory limit.
 6. Load secrets with `envFrom.secretRef`. Add `reloader.stakater.com/auto: "true"` on the controller.

@@ -3,7 +3,7 @@ title: Renovate risk review
 type: concept
 aliases: [renovate-risk, AI PR risk assessment]
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, renovate, ai, ci]
 ---
 
@@ -16,7 +16,7 @@ A CI job in the [[home-cluster]] repository where an AI agent rates each pull re
 ## Details
 
 > [!warning] Contradiction
-> [[home-cluster-readme]] at `924c31d` says an AI risk assessment of the rendered diff gates Renovate automerge. At `21c1bc5` the README, [[home-cluster-upgrade-procedures]] and [[home-cluster-ai-operations]] describe [[kritika]] (`Kritika / Review`, 4/5) and hosted Codex review instead, and the sources no longer name `renovate-risk.yaml`. The `renovate-review` skill, the `add-app` skill and the `ops` agent moved to `.agents/skills/` and `.codex/` ([[home-cluster-ai-operations]]). The bullets below describe the earlier workflow.
+> [[home-cluster-readme]] at `924c31d` says an AI risk assessment of the rendered diff gates Renovate automerge. At `21c1bc5` the README, [[home-cluster-upgrade-procedures]] and [[home-cluster-ai-operations]] describe [[kritika]] (`Kritika / Review`, 4/5) and hosted Codex review instead, and the sources no longer name `renovate-risk.yaml`. The `renovate-review` skill and the `add-app` skill moved to `.agents/skills/`. The `ops` agent was in `.codex/` at `21c1bc5` and is back in `.claude/agents/` at `f9e812c` ([[home-cluster-ai-operations]]). The bullets below describe the earlier workflow.
 
 At `21c1bc5` the review rules are the "Code Review Rules" in `AGENTS.md`: scope against the merge base, trace every dependency version and release note, use the `flate` CI artifact, check cluster configuration and rate high, medium or low by effect on this cluster. Findings must cite the file, trigger and consequence ([[home-cluster-agents-md]]).
 
