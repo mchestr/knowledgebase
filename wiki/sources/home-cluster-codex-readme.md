@@ -6,11 +6,15 @@ author: Mike Chester
 url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/kubernetes/apps/ai/codex/README.md
 commit: 21c1bc5
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, ai, codex, security, runbook]
+removed_upstream: f9e812c
 ---
 
 # home-cluster Codex README
+
+> [!note] Removed upstream
+> Commit `f9e812c` no longer has `kubernetes/apps/ai/codex/README.md`. The content stays in git history and in the raw file. The in-cluster agent is Claude Code again ([[home-cluster-claude-code-readme]], [[claude-code-remote-control]]). The `codex` Kustomization became `claude-code` ([[home-cluster-app-inventory]]). The FAQ says the owner tried Codex for a while and moved back ([[home-cluster-faq]]).
 
 ## Summary
 

@@ -1,14 +1,15 @@
 ---
 title: home-cluster docs — Cluster Bootstrap
 type: source
-source: raw/2026-12-06-home-cluster-bootstrap-21c1bc5.md
+source: raw/2026-12-13-home-cluster-bootstrap-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-bootstrap-21c1bc5.md
   - raw/2026-10-18-home-cluster-bootstrap.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/bootstrap.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/bootstrap.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, bootstrap, runbook]
 ---
 
@@ -38,6 +39,8 @@ How to build the [[home-cluster]] from bare hardware. `task bootstrap:apps` does
 > "If all goes well the cluster should come up based on the last available Volsync snapshot, which runs daily."
 
 Version `21c1bc5` added a three-step flow (prepare hardware, install core services, reconcile with Flux) and says to recover PostgreSQL first during a rebuild. The page no longer says the bootstrap is "mostly automated".
+
+Version `f9e812c` replaced the flow figure with an included map and turned the installed-components list into a table (Cilium, CoreDNS, cert-manager, External Secrets, kubelet-csr-approver, Spegel, Flux). The reasons for managing Cilium and CoreDNS moved to the FAQ ([[home-cluster-faq]]). A new WARNING says `task bootstrap:apps` erases every disk whose model matches `ROOK_DISK` on each node. Nine steps check the disks first: `talosctl --talosconfig talos/talosconfig config info`, set the three nodes if needed, `get disks --output json`, stop if a node is missing or a matching disk holds data you need, then run `task bootstrap:apps ROOK_DISK="<disk-model>"`.
 
 ## Connections
 

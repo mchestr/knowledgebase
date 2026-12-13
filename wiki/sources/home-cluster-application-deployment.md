@@ -1,17 +1,18 @@
 ---
 title: home-cluster docs — Application Deployment
 type: source
-source: raw/2026-12-06-home-cluster-application-deployment-21c1bc5.md
+source: raw/2026-12-13-home-cluster-application-deployment-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-application-deployment-21c1bc5.md
   - raw/2026-11-08-home-cluster-application-deployment-924c31d.md
   - raw/2026-10-18-home-cluster-application-deployment-fa79b82.md
   - raw/2026-10-18-home-cluster-application-deployment-eff692f.md
   - raw/2026-10-18-home-cluster-application-deployment.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/application-deployment.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/application-deployment.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, flux, runbook]
 ---
 
@@ -43,6 +44,8 @@ How to add an app to the [[home-cluster]] with [[flux]]: the repository layout, 
 Version `924c31d` changed only the CI tool name, from flux-local to flate. Version `eff692f` added the 2-day condition to this sentence. Version `fa79b82` changed the policy example from `home-assistant` to `radicale` and added the CiliumNetworkPolicy.
 
 Version `21c1bc5` added an intro and a Git-to-workloads diagram, and changed the pull request step: check the Flate Test result, the Helm diff and any Codex findings. The Renovate paragraph is shorter and says eligible updates automerge after CI passes and the minimum release age.
+
+Version `f9e812c` replaced the Mermaid diagram with an included map. The Helm rollback text now points to the FAQ ([[home-cluster-faq]]): Flux sets the default failure policy in `kubernetes/flux/cluster/ks.yaml` and apps that migrate data override it. The probe rule says the readiness probe must keep an unhealthy app unready until the Helm timeout. The gateway choice is a numbered list: `envoy-internal` for LAN or WireGuard, an Authelia `bypass` rule only for routes that authenticate their own requests, `envoy-external` only for public apps with their own accounts or OIDC, a NetworkPolicy for the external gateway's Envoy pods and a CiliumNetworkPolicy for the `kube-apiserver` entity. Radicale and Waitlist include both. The PR check names hosted Codex or Kritika findings.
 
 ## Connections
 

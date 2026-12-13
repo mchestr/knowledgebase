@@ -1,22 +1,23 @@
 ---
 title: home-cluster claude-code agent instructions
 type: source
-source: raw/2026-11-08-home-cluster-claude-code-agent-instructions-924c31d.md
+source: raw/2026-12-13-home-cluster-claude-code-agent-instructions-f9e812c.md
 previous_sources:
+  - raw/2026-11-08-home-cluster-claude-code-agent-instructions-924c31d.md
   - raw/2026-10-18-home-cluster-claude-code-agent-instructions.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/924c31d581b9010658ac58e4022448e7d6bf5ba9/kubernetes/apps/ai/claude-code/app/resources/CLAUDE.md
-commit: 924c31d
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/kubernetes/apps/ai/claude-code/app/resources/CLAUDE.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, ai, claude-code]
 removed_upstream: 21c1bc5
 ---
 
 # home-cluster claude-code agent instructions
 
-> [!note] Removed upstream
-> Commit `21c1bc5` no longer has `kubernetes/apps/ai/claude-code/app/resources/CLAUDE.md`. The content stays in git history and in the raw file. The in-cluster agent is now Codex, which reads `~/.codex/AGENTS.md` ([[home-cluster-codex-readme]]). The sources do not say whether the writing-style rules moved.
+> [!note] Removed, then restored upstream
+> Commit `21c1bc5` removed `kubernetes/apps/ai/claude-code/app/resources/CLAUDE.md` when the in-cluster agent became Codex ([[home-cluster-codex-readme]]). Commit `f9e812c` has the file again with the same content as `924c31d`.
 
 ## Summary
 
@@ -37,6 +38,8 @@ The `CLAUDE.md` mounted into the in-cluster Claude Code server ([[claude-code-re
 The same rules explain the style of the repository's newer docs and skills, for example [[home-cluster-volsync-restore-skill]] and the node failure steps in [[home-cluster-disaster-recovery]].
 
 Version `924c31d` added the "Knowledge base" section. Version `e36a8c8` had only the writing rules.
+
+Version `f9e812c` has the file again at the same path. Only the URL line changed, so the content matches `924c31d`.
 
 ## Connections
 

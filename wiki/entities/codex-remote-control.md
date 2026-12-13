@@ -4,15 +4,18 @@ type: entity
 kind: software
 aliases: [codex, in-cluster Codex]
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, ai, codex, security]
 ---
 
 # Codex Remote Control (in-cluster)
 
+> [!note] Replaced
+> Commit `f9e812c` has no `codex` Kustomization and no Codex README. The `claude-code` Kustomization took its place ([[claude-code-remote-control]], [[home-cluster-app-inventory]]). The owner "tried Codex for a while and moved back to Claude Code" ([[home-cluster-faq]]). The facts below describe the cluster at `21c1bc5`.
+
 ## Summary
 
-A Codex server in the `ai` namespace of the [[home-cluster]]. The owner pairs it with the ChatGPT app on a phone and uses it to investigate alerts, prepare fixes and check recovery ([[home-cluster-ai-operations]], [[home-cluster-codex-readme]]). It replaced [[claude-code-remote-control]] at commit `21c1bc5`.
+A Codex server in the `ai` namespace of the [[home-cluster]]. The owner pairs it with the ChatGPT app on a phone and uses it to investigate alerts, prepare fixes and check recovery ([[home-cluster-ai-operations]], [[home-cluster-codex-readme]]). It replaced [[claude-code-remote-control]] at commit `21c1bc5` and was itself replaced by it at `f9e812c`.
 
 ## Facts
 

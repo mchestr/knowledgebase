@@ -3,7 +3,7 @@ title: Internal vs external gateway
 type: concept
 aliases: [gateway choice, envoy-internal vs envoy-external]
 created: 2026-10-18
-updated: 2026-10-18
+updated: 2026-12-13
 tags: [home-cluster, networking, security]
 ---
 
@@ -37,6 +37,8 @@ Rules ([[home-cluster-networking]], [[home-cluster-application-deployment]]):
 External apps in the sources: Plex, Immich, Home Assistant, Radicale, Authelia. Internal apps: Frigate, Sonarr, Radarr ([[home-cluster-networking]]). The full list and policy coverage are in [[security-posture]] and [[app-inventory]].
 
 The internal gateway fails closed. When Authelia is down, all internal apps are unreachable ([[home-cluster-networking]]).
+Update at `f9e812c`: the FAQ says `envoy-external` allows requests without a gateway login and is reachable from LAN clients and from the internet through the tunnel. At home, UniFi DNS sends a Plex client to external Envoy on the LAN. Away from home, the same hostname goes through Cloudflare and the tunnel to the same gateway. Plex handles its own login. Frigate uses the internal gateway behind Authelia ([[home-cluster-faq]], [[home-cluster-networking]]). Radicale and Waitlist include both policies ([[home-cluster-application-deployment]]). An Authelia `bypass` rule is only for internal routes that authenticate their own requests. Authelia gives the `media` group one factor for Sonarr, Radarr, SABnzbd and qBittorrent ([[home-cluster-network-reference]]).
+
 
 ## Evidence
 

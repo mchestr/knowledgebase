@@ -1,16 +1,17 @@
 ---
 title: home-cluster docs — Upgrade Procedures
 type: source
-source: raw/2026-12-06-home-cluster-upgrade-procedures-21c1bc5.md
+source: raw/2026-12-13-home-cluster-upgrade-procedures-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-upgrade-procedures-21c1bc5.md
   - raw/2026-11-08-home-cluster-upgrade-procedures-924c31d.md
   - raw/2026-10-18-home-cluster-upgrade-procedures-eff692f.md
   - raw/2026-10-18-home-cluster-upgrade-procedures.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/upgrade-procedures.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/upgrade-procedures.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, upgrades, runbook]
 ---
 
@@ -42,6 +43,8 @@ How [[talos-linux]], Kubernetes, Flux and Helm charts are upgraded, and how to r
 Version `924c31d` changed only the rules file path, from `.github/renovate/autoMerge.json5` to `.renovaterc.json5`. Version `eff692f` changed the Renovate rules, the current Talos and Kubernetes versions, and the manual upgrade example. Version `2ce9069` said only "once they're 2 days old" and used `v1.13.10` in the example.
 
 Version `21c1bc5` rewrote the Renovate paragraph, added the [[kritika]] gate (`Kritika / Review` must score at least 4/5 on in-repo Renovate PRs), a rollout step to require it beside `CI Success`, a three-step retry procedure (comment `@bortybot review`), and a "Related runbooks" footer. It also says Renovate majors and Grafana dashboard revisions can automerge.
+
+Version `f9e812c` changed the Kritika retry comment from `@bortybot review` to `@pongobot review`. The Flux and Helm rollback section is now a numbered list: for an app that runs database migrations, fix the failed upgrade in a new revision. For a release that permits rollback, revert the change in Git, push and run `task kubernetes:reconcile`. It says the previous app version can fail against a migrated schema ([[home-cluster-faq]]).
 
 ## Connections
 

@@ -1,14 +1,15 @@
 ---
 title: home-cluster docs — Storage Operations
 type: source
-source: raw/2026-12-06-home-cluster-storage-operations-21c1bc5.md
+source: raw/2026-12-13-home-cluster-storage-operations-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-storage-operations-21c1bc5.md
   - raw/2026-10-18-home-cluster-storage-operations.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/storage-operations.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/storage-operations.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, storage, runbook]
 ---
 
@@ -32,6 +33,8 @@ Procedures for [[rook-ceph]]: health checks, dead OSD removal, disk cleaning, OS
 The OSD removal procedure comes from the Mirantis docs. The keyring fix comes from rook/rook issue 4238.
 
 Version `21c1bc5` added an intro and a flow diagram (workload, `ceph-block`, Rook-Ceph) and says VolSync snapshots to R2 are a separate backup path. Procedures are unchanged.
+
+Version `f9e812c` replaced the three-step figure with an included map and a link to the new storage page ([[home-cluster-storage]]). The intro now says the runbook covers Ceph health, disk maintenance and volume inspection.
 
 ## Connections
 

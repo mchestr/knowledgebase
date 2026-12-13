@@ -1,17 +1,18 @@
 ---
 title: home-cluster docs — Home Network Setup
 type: source
-source: raw/2026-12-06-home-cluster-networking-21c1bc5.md
+source: raw/2026-12-13-home-cluster-networking-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-networking-21c1bc5.md
   - raw/2026-11-08-home-cluster-networking-924c31d.md
   - raw/2026-10-18-home-cluster-networking-fa79b82.md
   - raw/2026-10-18-home-cluster-networking-e36a8c8.md
   - raw/2026-10-18-home-cluster-networking.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/networking.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/networking.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, networking]
 ---
 
@@ -19,7 +20,7 @@ tags: [home-cluster, networking]
 
 ## Summary
 
-The home network, the subnets, the ingress design and the Thunderbolt ring. It has two Mermaid diagrams: the physical network and the ingress paths.
+The home network, the subnets, the ingress design and the Thunderbolt ring. At `21c1bc5` it had two Mermaid diagrams. At `f9e812c` it is a short "Network architecture" page and the reference tables are in [[home-cluster-network-reference]].
 
 ## Key points
 
@@ -50,6 +51,8 @@ Version `924c31d` removed the Jellyfin service (`10.0.20.70`) from the ingress d
 Version `fa79b82` names `default/radicale` and `waitlist` as the reference NetworkPolicy implementations. Versions `2ce9069` to `e36a8c8` named `home-assistant` and `waitlist`.
 
 Version `21c1bc5` added a summary flow, collapsible full topology, a private-versus-public ingress diagram and a Thunderbolt address cycle (m0 `.10`, m1 `.11`, m2 `.12` in `169.254.255.0/24`). The topology diagram no longer uses an emoji or per-class colours. Facts are unchanged.
+
+Version `f9e812c` cut the page to a summary of about 30 lines. The subnets, BGP details, device addresses, gateway rules, IoT interfaces and Thunderbolt checks moved to [[home-cluster-network-reference]]. The page now has an included network map, a "Two ways to reach Plex" section (at home, UniFi DNS sends a Plex client to external Envoy on the LAN. Away from home, the same hostname goes through Cloudflare and the tunnel to the same gateway. Plex handles its own login), a note that Frigate uses internal Envoy behind Authelia, and "How the nodes connect" (Cilium announces service addresses over BGP, Ceph uses three Thunderbolt cables). The title is now "Network architecture".
 
 ## Connections
 

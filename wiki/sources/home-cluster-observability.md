@@ -1,14 +1,15 @@
 ---
 title: home-cluster docs — Observability
 type: source
-source: raw/2026-12-06-home-cluster-observability-21c1bc5.md
+source: raw/2026-12-13-home-cluster-observability-f9e812c.md
 previous_sources:
+  - raw/2026-12-06-home-cluster-observability-21c1bc5.md
   - raw/2026-10-18-home-cluster-observability.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/21c1bc5a1cf2f2bafb8fa783a8c86474bdd48fe8/docs/src/notes/observability.md
-commit: 21c1bc5
+url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/observability.md
+commit: f9e812c
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, observability]
 ---
 
@@ -19,6 +20,8 @@ tags: [home-cluster, observability]
 Metrics, logs and alerts inside the [[home-cluster]], and the external services that watch it from outside.
 
 ## Key points
+
+The points below are from `21c1bc5`. Since `f9e812c` the details are in [[home-cluster-observability-reference]] and [[home-cluster-faq]].
 
 - Metrics: Prometheus from [[kube-prometheus-stack]]. Retention is 14 days on a 50Gi Ceph volume. Grafana (Grafana operator) and kromgo read from `prometheus-operated.observability.svc.cluster.local:9090`.
 - Logs: Fluent Bit collects (about 10 mCPU and 15MB RAM). [[victorialogs]] stores. The author used vector and promtail before.
@@ -35,6 +38,8 @@ Metrics, logs and alerts inside the [[home-cluster]], and the external services 
 > "Loki is just a storage layer with no UI - you need Grafana to visualize logs"
 
 Version `21c1bc5` added an intro and a diagram: Prometheus and VMAlert both send alerts to Alertmanager, then Pushover. Procedures are unchanged.
+
+Version `f9e812c` replaced the diagram and the metrics, logging and alerting details with an included map and short text. The details moved to [[home-cluster-observability-reference]] and the reasons to [[home-cluster-faq]]. The page now has "Alert notifications" (Pushover tells the owner when an alert fires or clears) and "Off-cluster monitoring" (Healthchecks.io watches for missed heartbeats from metrics, logs and service checks. UptimeRobot checks the home connection. Gatus publishes service status).
 
 ## Connections
 

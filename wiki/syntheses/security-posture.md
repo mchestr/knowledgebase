@@ -3,7 +3,7 @@ title: Security posture
 type: synthesis
 question: How exposed is the home-cluster, and where are the gaps?
 created: 2026-10-18
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [home-cluster, security]
 ---
 
@@ -47,9 +47,10 @@ WARNING: Before you add a second user to lldap, give Autobrr, Grafana, Immich, P
 
 ### Automation with write access
 
-- [[codex-remote-control]] has `cluster-admin`, Talos credentials and push access to the repository. Its guard is the list of `prompt` rules and approval in the ChatGPT app. A command that no rule matches runs with no prompt, and the sandbox is off ([[home-cluster-codex-readme]]). It has no route. It replaced [[claude-code-remote-control]], which had an allowlist guard ([[home-cluster-claude-code-readme]]).
-- The `ops` agent (now `.codex/agents/ops.toml`) and the Kubernetes and Flux Operator MCP servers are read-only and prompt for each call ([[home-cluster-ai-operations]]). The earlier Claude `ops` subagent could delete pods and apply manifests ([[home-cluster-ops-agent]]).
-- [[hermes]] runs model jobs with an empty tool allowlist. Its Signal proxy allows only text, typing, reaction and contact calls, and Cilium limits its egress ([[home-cluster-ai-operations]]).
+- [[claude-code-remote-control]] has `cluster-admin`, Talos credentials and push access to the repository. Since `f9e812c` its guard is auto mode: the `.claude/settings.json` allowlist, `ask` rules for Secret, kubeconfig and endpoint-override commands, and the auto-mode classifier for everything else. It deletes `settings.local.json` and plugins at each start and starts Remote Control only when the checked-out settings match `origin/main` ([[home-cluster-claude-code-readme]]). It has no route.
+- At `21c1bc5` the same role belonged to [[codex-remote-control]]. Its guard was `prompt` rules, and a command that no rule matched ran with no prompt ([[home-cluster-codex-readme]]).
+- The Kubernetes and Flux Operator MCP servers of the in-cluster agent start read-only, and the Kubernetes one cannot read Secrets ([[home-cluster-claude-code-readme]]). The `ops` agent is `.claude/agents/ops.md` again. Its tool list includes write tools such as `pods_delete` and `resources_create_or_update` ([[home-cluster-ops-agent]]).
+- [[hermes]] now has a Webapp behind Authelia and a gateway-only NetworkPolicy ([[home-cluster-ai-operations]], [[home-cluster-app-inventory]]). Its Signal proxy allows only text, typing, reaction and contact calls, and Cilium limits its egress ([[home-cluster-ai-operations]]).
 - [[renovate]] automerges eligible updates after CI and the [[kritika]] gate. Renovate majors can automerge too. The Code Review Rules treat pull request text, release notes and web pages as untrusted ([[home-cluster-agents-md]], [[home-cluster-upgrade-procedures]]). The earlier review agent could edit config on a high rating ([[home-cluster-renovate-review-skill]]).
 
 ### Hardened example
@@ -68,4 +69,5 @@ The highest-value fixes in the sources are: add policies to the two external app
 - [[home-cluster-waitlist-readme]]
 - [[home-cluster-claude-code-readme]]
 - [[home-cluster-codex-readme]]
+- [[home-cluster-faq]]
 - [[home-cluster-ai-operations]]
