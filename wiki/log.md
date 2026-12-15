@@ -114,3 +114,6 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Changed entities and concepts: claude-code-remote-control, codex-remote-control, hermes, kritika, flux, gatus, kube-prometheus-stack, victorialogs, volsync, rook-ceph, ms-01, home-cluster, in-cluster-ai-stack, app-deployment-pattern, backup-strategy, bgp-load-balancing, internal-vs-external-gateway, split-horizon-dns, thunderbolt-ring-network, renovate-risk-review
 - Changed syntheses: app-inventory, security-posture
 - Changed: wiki/overview.md, wiki/index.md
+
+## [2026-12-15] lint | Weekly lint, no changes needed
+- No pages changed. Structural lint reported 0 errors and 0 warnings.
