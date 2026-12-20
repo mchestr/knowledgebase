@@ -114,3 +114,10 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Changed entities and concepts: claude-code-remote-control, codex-remote-control, hermes, kritika, flux, gatus, kube-prometheus-stack, victorialogs, volsync, rook-ceph, ms-01, home-cluster, in-cluster-ai-stack, app-deployment-pattern, backup-strategy, bgp-load-balancing, internal-vs-external-gateway, split-horizon-dns, thunderbolt-ring-network, renovate-risk-review
 - Changed syntheses: app-inventory, security-posture
 - Changed: wiki/overview.md, wiki/index.md
+
+## [2026-12-20] ingest | Weekly re-ingest of home-cluster at f1ff372
+- Changed sources (new version f1ff372): home-cluster-agents-md, home-cluster-readme, home-cluster-ai-operations, home-cluster-application-deployment, home-cluster-faq, home-cluster-observability, home-cluster-upgrade-procedures, home-cluster-app-inventory
+- Changed entities and concepts: hermes (removed upstream), kritika, kube-prometheus-stack, home-cluster, in-cluster-ai-stack, renovate-risk-review
+- Changed syntheses: app-inventory, security-posture
+- Changed: wiki/overview.md, wiki/index.md
+- Changes: Hermes, signal-cli and signal-cli-access removed (96 Kustomizations); hosted Codex review replaced by Kritika in the docs; the `Kritika / Review` ruleset is now in force; image bumps.

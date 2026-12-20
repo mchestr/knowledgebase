@@ -4,7 +4,7 @@ type: entity
 kind: system
 aliases: [home Kubernetes cluster, mchestr/home-cluster]
 created: 2026-10-18
-updated: 2026-12-13
+updated: 2026-12-20
 tags: [home-cluster, kubernetes]
 ---
 
@@ -27,8 +27,8 @@ Mike Chester's home Kubernetes cluster and the Git repository that defines it (g
 - Public domain: `chestr.dev`. Status page: status.chestr.dev.
 - Cloud cost is about $150 each year ([[home-cluster-readme]]).
 - Started from `onedr0p/cluster-template` ([[home-cluster-readme]]).
-- 99 Flux Kustomizations in 18 namespaces at `f9e812c`. See [[app-inventory]].
-- AI services and agents: [[in-cluster-ai-stack]], [[claude-code-remote-control]], [[hermes]], [[kritika]], [[renovate-risk-review]]. Hardware: [[home-cluster-hardware]]. Design questions: [[home-cluster-faq]]. Agent use: [[home-cluster-ai-operations]].
+- 96 Flux Kustomizations in 18 namespaces at `f1ff372` (99 at `f9e812c`, before `hermes` and `signal-cli` were removed). See [[app-inventory]].
+- AI services and agents: [[in-cluster-ai-stack]], [[claude-code-remote-control]], [[hermes]] (removed at `f1ff372`), [[kritika]], [[renovate-risk-review]]. Hardware: [[home-cluster-hardware]]. Design questions: [[home-cluster-faq]]. Agent use: [[home-cluster-ai-operations]].
 - Exposure and gaps: [[security-posture]].
 - Agent conventions: [[home-cluster-agents-md]].
 
