@@ -4,13 +4,16 @@ type: entity
 kind: software
 aliases: [Hermes agent, signal-cli]
 created: 2026-12-06
-updated: 2026-12-13
+updated: 2026-12-20
 tags: [home-cluster, ai, alerts]
 ---
 
 # Hermes
 
 ## Summary
+
+> [!note] Removed upstream
+> At `f1ff372` the `hermes`, `signal-cli` and `signal-cli-access` Kustomizations are gone from the inventory ([[home-cluster-app-inventory]]). The Hermes and Signal sections are gone from [[home-cluster-ai-operations]], the FAQ no longer mentions Hermes ([[home-cluster-faq]]) and the `hermes-alert-triage` anchors are removed ([[home-cluster-observability]]). The sources do not say why. The facts below describe `f9e812c` and earlier.
 
 An agent (NousResearch hermes-agent) in the `ai` namespace of the [[home-cluster]]. The owner reaches it through the Hermes Webapp and Signal ([[home-cluster-ai-operations]]). At `21c1bc5` it also triaged firing alerts.
 

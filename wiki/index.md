@@ -11,7 +11,7 @@ Keep entries in alphabetical order inside each section.
 
 - [[home-cluster-add-app-skill]] — home-cluster agent skill: add an app, build like Flux, open a PR (removed upstream in 21c1bc5).
 - [[home-cluster-agents-md]] — home-cluster AGENTS.md: repo conventions, components, Claude Code, Code Review Rules, PR checks, Renovate in-cluster.
-- [[home-cluster-ai-operations]] — home-cluster docs: Claude Code pod, skills, review gates, Hermes Webapp, Kritika.
+- [[home-cluster-ai-operations]] — home-cluster docs: Claude Code pod, skills, review gates, Kritika (Hermes section removed at f1ff372).
 - [[home-cluster-app-inventory]] — Generated table of 99 Flux Kustomizations with gateway and policy coverage.
 - [[home-cluster-application-deployment]] — home-cluster docs: Flux app layout, components, HelmRelease rules, gateway choice.
 - [[home-cluster-authelia-readme]] — home-cluster: make an Authelia OIDC client and store it in 1Password.
@@ -59,7 +59,7 @@ Keep entries in alphabetical order inside each section.
 - [[external-secrets]] — Copies 1Password items into Kubernetes Secrets through 1Password Connect.
 - [[flux]] — GitOps controller; entry point, central Helm rollback, reconcile commands.
 - [[gatus]] — Status page at status.chestr.dev built from every HTTPRoute.
-- [[hermes]] — Chat agent with an Authelia-protected Webapp and a Signal channel in the ai namespace.
+- [[hermes]] — Former chat agent with an Authelia-protected Webapp and a Signal channel in the ai namespace (removed at f1ff372).
 - [[home-cluster]] — Hub page for the home Kubernetes cluster and its repository.
 - [[home-nas]] — UNAS Pro 8 (4x28TB) at 10.0.40.13; receives 4-hourly database dumps.
 - [[kritika]] — PR review service; Kritika / Review gates Renovate PRs at 4/5.
@@ -85,9 +85,9 @@ Keep entries in alphabetical order inside each section.
 - [[backup-strategy]] — Where each kind of cluster state is backed up and how it comes back.
 - [[bgp-load-balancing]] — Cilium LoadBalancer IPs routed to the UDM over BGP.
 - [[gitops]] — Git as desired state; what Git does not cover.
-- [[in-cluster-ai-stack]] — Claude Code, Hermes, memini and Kritika; the former LiteLLM and Codex stack.
+- [[in-cluster-ai-stack]] — Claude Code, memini and Kritika; the former Hermes, LiteLLM and Codex stack.
 - [[internal-vs-external-gateway]] — Security rules for choosing an app's gateway.
-- [[renovate-risk-review]] — AI review of each PR's risk; hosted Codex rules and Kritika gate since 21c1bc5.
+- [[renovate-risk-review]] — AI review of each PR's risk; hosted Codex rules until f9e812c; Kritika gate since 21c1bc5.
 - [[split-horizon-dns]] — External-DNS writes hostnames to Cloudflare and the UDM.
 - [[thunderbolt-ring-network]] — TB4 mesh between nodes for Ceph; how to check it.
 

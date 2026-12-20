@@ -3,7 +3,7 @@ title: Security posture
 type: synthesis
 question: How exposed is the home-cluster, and where are the gaps?
 created: 2026-10-18
-updated: 2026-12-13
+updated: 2026-12-20
 tags: [home-cluster, security]
 ---
 
@@ -50,7 +50,7 @@ WARNING: Before you add a second user to lldap, give Autobrr, Grafana, Immich, P
 - [[claude-code-remote-control]] has `cluster-admin`, Talos credentials and push access to the repository. Since `f9e812c` its guard is auto mode: the `.claude/settings.json` allowlist, `ask` rules for Secret, kubeconfig and endpoint-override commands, and the auto-mode classifier for everything else. It deletes `settings.local.json` and plugins at each start and starts Remote Control only when the checked-out settings match `origin/main` ([[home-cluster-claude-code-readme]]). It has no route.
 - At `21c1bc5` the same role belonged to [[codex-remote-control]]. Its guard was `prompt` rules, and a command that no rule matched ran with no prompt ([[home-cluster-codex-readme]]).
 - The Kubernetes and Flux Operator MCP servers of the in-cluster agent start read-only, and the Kubernetes one cannot read Secrets ([[home-cluster-claude-code-readme]]). The `ops` agent is `.claude/agents/ops.md` again. Its tool list includes write tools such as `pods_delete` and `resources_create_or_update` ([[home-cluster-ops-agent]]).
-- [[hermes]] now has a Webapp behind Authelia and a gateway-only NetworkPolicy ([[home-cluster-ai-operations]], [[home-cluster-app-inventory]]). Its Signal proxy allows only text, typing, reaction and contact calls, and Cilium limits its egress ([[home-cluster-ai-operations]]).
+- [[hermes]] had a Webapp (removed upstream at `f1ff372`, [[home-cluster-app-inventory]]). At `f9e812c` it had a Webapp behind Authelia and a gateway-only NetworkPolicy ([[home-cluster-ai-operations]], [[home-cluster-app-inventory]]). Its Signal proxy allows only text, typing, reaction and contact calls, and Cilium limits its egress ([[home-cluster-ai-operations]]).
 - [[renovate]] automerges eligible updates after CI and the [[kritika]] gate. Renovate majors can automerge too. The Code Review Rules treat pull request text, release notes and web pages as untrusted ([[home-cluster-agents-md]], [[home-cluster-upgrade-procedures]]). The earlier review agent could edit config on a high rating ([[home-cluster-renovate-review-skill]]).
 
 ### Hardened example

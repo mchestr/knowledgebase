@@ -1,17 +1,18 @@
 ---
 title: home-cluster docs — Upgrade Procedures
 type: source
-source: raw/2026-12-13-home-cluster-upgrade-procedures-f9e812c.md
+source: raw/2026-12-20-home-cluster-upgrade-procedures-f1ff372.md
 previous_sources:
+  - raw/2026-12-13-home-cluster-upgrade-procedures-f9e812c.md
   - raw/2026-12-06-home-cluster-upgrade-procedures-21c1bc5.md
   - raw/2026-11-08-home-cluster-upgrade-procedures-924c31d.md
   - raw/2026-10-18-home-cluster-upgrade-procedures-eff692f.md
   - raw/2026-10-18-home-cluster-upgrade-procedures.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/docs/src/notes/upgrade-procedures.md
-commit: f9e812c
+url: https://github.com/mchestr/home-cluster/blob/f1ff372c06814ac72aae7eed4176267232fa88d2/docs/src/notes/upgrade-procedures.md
+commit: f1ff372
 created: 2026-10-18
-updated: 2026-12-13
+updated: 2026-12-20
 tags: [home-cluster, upgrades, runbook]
 ---
 
@@ -45,6 +46,8 @@ Version `924c31d` changed only the rules file path, from `.github/renovate/autoM
 Version `21c1bc5` rewrote the Renovate paragraph, added the [[kritika]] gate (`Kritika / Review` must score at least 4/5 on in-repo Renovate PRs), a rollout step to require it beside `CI Success`, a three-step retry procedure (comment `@bortybot review`), and a "Related runbooks" footer. It also says Renovate majors and Grafana dashboard revisions can automerge.
 
 Version `f9e812c` changed the Kritika retry comment from `@bortybot review` to `@pongobot review`. The Flux and Helm rollback section is now a numbered list: for an app that runs database migrations, fix the failed upgrade in a new revision. For a release that permits rollback, revert the change in Git, push and run `task kubernetes:reconcile`. It says the previous app version can fail against a migrated schema ([[home-cluster-faq]]).
+
+Version `f1ff372` replaced the "Roll out the Kritika gate" step with one sentence: the main branch ruleset requires `Kritika / Review` alongside `CI Success`. The gate is now in force, and the Codex wait job step is gone ([[kritika]]).
 
 ## Connections
 

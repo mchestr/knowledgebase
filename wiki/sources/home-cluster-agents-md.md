@@ -1,16 +1,17 @@
 ---
 title: home-cluster AGENTS.md
 type: source
-source: raw/2026-12-13-home-cluster-agents-md-f9e812c.md
+source: raw/2026-12-20-home-cluster-agents-md-f1ff372.md
 previous_sources:
+  - raw/2026-12-13-home-cluster-agents-md-f9e812c.md
   - raw/2026-12-06-home-cluster-agents-md-21c1bc5.md
   - raw/2026-11-08-home-cluster-agents-md-924c31d.md
   - raw/2026-10-18-home-cluster-agents-md.md
 author: Mike Chester
-url: https://github.com/mchestr/home-cluster/blob/f9e812cdbdb90ed32983874c7520024ec9205666/AGENTS.md
-commit: f9e812c
+url: https://github.com/mchestr/home-cluster/blob/f1ff372c06814ac72aae7eed4176267232fa88d2/AGENTS.md
+commit: f1ff372
 created: 2026-10-18
-updated: 2026-12-13
+updated: 2026-12-20
 tags: [home-cluster, agents, conventions]
 ---
 
@@ -38,7 +39,7 @@ Guidance for AI coding agents in the [[home-cluster]] repository. `CLAUDE.md` im
 - Commit scopes: `feat|fix(container)` (`feat` for minor, `fix` for patch and digest), `feat|fix(helm)`, `chore(github-release)`, `ci(github-action)`, `feat|fix(<app>)`, `chore:`. Majors and `0.x` minor bumps use `!`. The types and scopes come from the `home-operations/renovate-presets` preset.
 - [[renovate]] runs in the cluster through `renovate-operator`, each hour, as the `bortybot` GitHub App (`mchesterbot` until `924c31d`). Renovate's own majors also automerge. The rules are in `.renovaterc.json5`.
 - CI: `.github/workflows/ci.yaml` runs every PR check and reports one `CI Success` status. It runs Flate Test (flate builds every Kustomization and renders every HelmRelease), the risk assessment, Flux Diff (a PR comment with changed `HelmRelease` and `Kustomization` resources), image pre-pulls, actionlint and zizmor. The `Changed Files` job also validates `.renovaterc.json5`. Each job runs only when its files change.
-- Code Review Rules (new in `21c1bc5`): hosted Codex review checks every changed file against the merge base, traces dependency updates through release notes and chart defaults, uses the `flate` CI artifact as evidence, checks cluster configuration (secrets, network policies, PVCs, backups) and rates risk high, medium or low by effect on this cluster. See [[renovate-risk-review]].
+- Code Review Rules (new in `21c1bc5`): hosted Codex review checked (at `f1ff372` the README says [[kritika]] reviews and the `renovate-review` skill uses these rules) — every changed file against the merge base, traces dependency updates through release notes and chart defaults, uses the `flate` CI artifact as evidence, checks cluster configuration (secrets, network policies, PVCs, backups) and rates risk high, medium or low by effect on this cluster. See [[renovate-risk-review]].
 - Home Assistant configuration is not in Git. It lives on the PVC of `default/home-assistant` at `/config` and is changed in the pod with the `home-assistant-config` skill.
 - [[kritika]] publishes `Kritika / Review`, enforced beside `CI Success`, with a 4/5 threshold for in-repo Renovate PRs.
 - Knowledge base: common issues, SOPs and incident history live in the `mchestr/knowledgebase` wiki. Agents read `wiki/index.md` and the matching `wiki/issues/` and `wiki/sops/` pages before they troubleshoot, follow an SOP when one exists, and offer to record a new problem with the `kb-ingest` skill. Do not write personal information there, because the repository is public.
@@ -52,6 +53,8 @@ Version `924c31d` added the "Knowledge Base" section, replaced `flux-local` and 
 Version `21c1bc5` replaced the in-cluster Claude Code, [[litellm]] and text-embeddings entries with `codex` ([[codex-remote-control]]), moved memini to the OpenAI API, added a Home Assistant section (config lives on the PVC, edited by the `home-assistant-config` skill), moved the Renovate GitHub App to `bortybot`, added [[kritika]] as a merge check, and added a long "Code Review Rules" section for hosted Codex review.
 
 Version `f9e812c` moved the in-cluster agent from Codex back to Claude Code: the `ai` entry is `claude-code` ([[claude-code-remote-control]]) with its own login, PVC and 1Password item, its allowlist is `.claude/settings.json`, and `.claude/skills` links to `.agents/skills`. The container installs Task again. The knowledge base clone at `~/knowledgebase` belongs to the Claude Code server. CI no longer tests Codex startup. A new "Routine PR and rollout checks" list gives seven read steps (`gh pr view`, one `gh pr checks --required --watch`, `gh run view --log`, verify the head commit, `flux get kustomization`, `kubectl get deployment`, read-only pod, event and log MCP tools). The general `gh api` command needs approval for each call. Native tool updates in `claude-code/app/resources/` and `hermes/app/bootstrap/` check the Linux amd64 asset used by `install-tools.sh` against `tools.env`.
+
+Version `f1ff372` changed three lines. The intro no longer names Claude Code or Codex. Item 14 of the native-tool update list now points only to `kubernetes/apps/ai/claude-code/app/resources/` (the `hermes/app/bootstrap/` path is gone with [[hermes]]). The "Code Review Rules" section is unchanged, but the README and docs at this version say [[kritika]] runs the pull request review, not hosted Codex ([[home-cluster-readme]], [[home-cluster-ai-operations]]).
 
 ## Connections
 
