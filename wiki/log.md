@@ -121,3 +121,6 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Changed syntheses: app-inventory, security-posture
 - Changed: wiki/overview.md, wiki/index.md
 - Changes: Hermes, signal-cli and signal-cli-access removed (96 Kustomizations); hosted Codex review replaced by Kritika in the docs; the `Kritika / Review` ruleset is now in force; image bumps.
+
+## [2026-12-21] lint | Fix stale Kustomization counts in index
+- wiki/index.md: app inventory entries said 99 Kustomizations; the current count at f1ff372 is 96.
