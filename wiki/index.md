@@ -12,7 +12,7 @@ Keep entries in alphabetical order inside each section.
 - [[home-cluster-add-app-skill]] — home-cluster agent skill: add an app, build like Flux, open a PR (removed upstream in 21c1bc5).
 - [[home-cluster-agents-md]] — home-cluster AGENTS.md: repo conventions, components, Claude Code, Code Review Rules, PR checks, Renovate in-cluster.
 - [[home-cluster-ai-operations]] — home-cluster docs: Claude Code pod, skills, review gates, Kritika (Hermes section removed at f1ff372).
-- [[home-cluster-app-inventory]] — Generated table of 99 Flux Kustomizations with gateway and policy coverage.
+- [[home-cluster-app-inventory]] — Generated table of 96 Flux Kustomizations with gateway and policy coverage.
 - [[home-cluster-application-deployment]] — home-cluster docs: Flux app layout, components, HelmRelease rules, gateway choice.
 - [[home-cluster-authelia-readme]] — home-cluster: make an Authelia OIDC client and store it in 1Password.
 - [[home-cluster-bootstrap]] — home-cluster docs: Talos ISO, MS-01 Secure Boot, bootstrap order before Flux.
