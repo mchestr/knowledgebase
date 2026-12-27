@@ -3,7 +3,7 @@ title: App inventory
 type: synthesis
 question: Which apps run in the home-cluster, and how is each one exposed and backed up?
 created: 2026-10-18
-updated: 2026-12-20
+updated: 2026-12-27
 tags: [home-cluster, inventory]
 ---
 
@@ -11,7 +11,7 @@ tags: [home-cluster, inventory]
 
 ## Answer
 
-The [[home-cluster]] runs 96 Flux Kustomizations in 18 namespaces at commit `f1ff372` ([[home-cluster-app-inventory]]). The table is generated from the manifests. Check the source page for the method limits. Since `e36a8c8` the inventory dropped `jellyfin`, `jellyplex-watched` and `windmill`, and added `silo`. Between `924c31d` and `f836cbc` no app was added or removed; `authelia`, `gatus` and `kromgo` gained NetworkPolicies. Between `4c41c3b` and `f836cbc` only image versions changed. At `21c1bc5` the `ai` namespace changed: `claude-code`, `litellm`, `litellm-operator` and `text-embeddings` left; `codex`, `hermes`, `signal-cli` and `signal-cli-access` arrived; and a new `kritika-system` namespace has `kritika` and `kritika-database`. At `f9e812c` `codex` became `claude-code` again, `jellyseerr-exporter` is new, `hermes` gained a gateway and `kube-apiserver` policy, and the rest are image bumps. At `f1ff372` `hermes`, `signal-cli` and `signal-cli-access` were removed ([[hermes]]), and the rest are image bumps.
+The [[home-cluster]] runs 96 Flux Kustomizations in 18 namespaces at commit `998c61b` ([[home-cluster-app-inventory]]). The table is generated from the manifests. Check the source page for the method limits. Since `e36a8c8` the inventory dropped `jellyfin`, `jellyplex-watched` and `windmill`, and added `silo`. Between `924c31d` and `f836cbc` no app was added or removed; `authelia`, `gatus` and `kromgo` gained NetworkPolicies. Between `4c41c3b` and `f836cbc` only image versions changed. At `21c1bc5` the `ai` namespace changed: `claude-code`, `litellm`, `litellm-operator` and `text-embeddings` left; `codex`, `hermes`, `signal-cli` and `signal-cli-access` arrived; and a new `kritika-system` namespace has `kritika` and `kritika-database`. At `f9e812c` `codex` became `claude-code` again, `jellyseerr-exporter` is new, `hermes` gained a gateway and `kube-apiserver` policy, and the rest are image bumps. At `f1ff372` `hermes`, `signal-cli` and `signal-cli-access` were removed ([[hermes]]), and the rest are image bumps. At `998c61b` only image versions changed (for example `immich` v4.0.1).
 
 - Gateway: **external** is `envoy-external` (internet through the [[cloudflare-tunnel]]). internal is `envoy-internal` (LAN, behind [[authelia]]). See [[internal-vs-external-gateway]].
 - Components: `volsync` ([[volsync]] backup), `cnpg` ([[cloudnative-pg]] database), `dragonfly` (Redis-compatible store).
@@ -36,7 +36,7 @@ The [[home-cluster]] runs 96 Flux Kustomizations in 18 namespaces at commit `f1f
 | default | govee2mqtt | govee2mqtt:latest | internal | volsync |  |
 | default | home-assistant | home-assistant:2026.12.3 | **external** | volsync | gateway |
 | default | homepage | homepage:v2.10.0 | internal |  |  |
-| default | immich | immich-server:v3.4.2 | **external** | cnpg, dragonfly | gateway + apiserver |
+| default | immich | immich-server:v4.0.1 | **external** | cnpg, dragonfly | gateway + apiserver |
 | default | [[lldap\|lldap]] | lldap:v0.6.4-alpine-rootless | internal | cnpg |  |
 | default | matter-server | python-matter-server:8.1.0 | internal | volsync |  |
 | default | mosquitto | eclipse-mosquitto:2.0.23 |  | volsync |  |

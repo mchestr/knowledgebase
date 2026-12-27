@@ -121,3 +121,9 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Changed syntheses: app-inventory, security-posture
 - Changed: wiki/overview.md, wiki/index.md
 - Changes: Hermes, signal-cli and signal-cli-access removed (96 Kustomizations); hosted Codex review replaced by Kritika in the docs; the `Kritika / Review` ruleset is now in force; image bumps.
+
+## [2026-12-27] ingest | Weekly re-ingest of home-cluster at 998c61b
+- Changed sources (new version 998c61b): home-cluster-app-inventory
+- Changed syntheses: app-inventory
+- Changed: wiki/index.md
+- Changes: image bumps only (96 Kustomizations), including immich v4.0.1.
