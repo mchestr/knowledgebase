@@ -2,13 +2,13 @@
 title: Overview
 type: overview
 created: 2026-10-18
-updated: 2026-12-20
+updated: 2026-12-28
 tags: []
 ---
 
 # Overview
 
-The knowledge base has one subject so far: the [[home-cluster]], a three-node Kubernetes cluster at home. The sources are its README, its operations docs, `AGENTS.md`, its component READMEs, its Claude agent files, and a generated app inventory ([[app-inventory]]), up to commit `f1ff372`, plus short FAQ, storage and reference pages ([[home-cluster-faq]]). CI uses flate instead of flux-local. LiteLLM and text-embeddings are gone and [[kritika]] gates Renovate PRs. The in-cluster agent was Codex at `21c1bc5` and is Claude Code again at `f9e812c`. Hermes and Signal are gone at `f1ff372` (96 Kustomizations).
+The knowledge base has one subject so far: the [[home-cluster]], a three-node Kubernetes cluster at home. The sources are its README, its operations docs, `AGENTS.md`, its component READMEs, its Claude agent files, and a generated app inventory ([[app-inventory]]), up to commit `998c61b` (the last change beyond `f1ff372` is image bumps in the inventory), plus short FAQ, storage and reference pages ([[home-cluster-faq]]). CI uses flate instead of flux-local. LiteLLM and text-embeddings are gone and [[kritika]] gates Renovate PRs. The in-cluster agent was Codex at `21c1bc5` and is Claude Code again at `f9e812c`. Hermes and Signal are gone at `f1ff372` (96 Kustomizations).
 
 ## Main themes
 
