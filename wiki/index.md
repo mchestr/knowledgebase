@@ -93,7 +93,7 @@ Keep entries in alphabetical order inside each section.
 
 ## Syntheses
 
-- [[app-inventory]] — All 99 Kustomizations: namespace, image, gateway, components, policy.
+- [[app-inventory]] — All 96 Kustomizations: namespace, image, gateway, components, policy.
 - [[complete-cluster-loss-runbook]] — Rebuild the cluster from Git, 1Password and R2, including Postgres.
 - [[node-failure-runbook]] — Steps when one node is down: assess, move pods, bring it back.
 - [[security-posture]] — External exposure, NetworkPolicy gaps, OIDC gaps, privileged automation.

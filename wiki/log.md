@@ -127,3 +127,6 @@ Find recent entries with `grep '^## \[' wiki/log.md | tail -5`.
 - Changed syntheses: app-inventory
 - Changed: wiki/index.md
 - Changes: image bumps only (96 Kustomizations), including immich v4.0.1.
+
+## [2026-12-28] lint | Weekly lint
+- Changed: wiki/index.md (app-inventory entry said 99 Kustomizations; the page says 96), wiki/overview.md (source commit range), wiki/entities/home-cluster.md (Kustomization count commit)
